@@ -3,27 +3,26 @@
 <head>
 <meta charset="utf-8">
 <title>Velly Mart</title>
-<meta name="description" content="Katalog toko online Velly Mart: pricelist aplikasi premium.">
+<meta name="description" content="Katalog toko online Velly Mart: pricelist aplikasi premium dan jasa wording design.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Patrick+Hand&display=swap">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
---bg:#fffbe3;--card:rgba(255,255,255,.88);--ink:#4b3f2e;--soft:#8a7d62;--pink:#ff7fbf;--pink2:#ffe0f0;--lemon:#ffe46b;--olive:#a9b25f;--olive-d:#66722a;--line:#f1dfa8;--navbg:rgba(255,251,227,.95)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#2b2433;--card:rgba(58,48,66,.92);--ink:#fff3d2;--soft:#d3c6a6;--pink2:#5c3a52;--line:#5d4d6b;--olive-d:#c9d28f;--navbg:rgba(43,36,51,.95)}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#2b2433;--card:rgba(58,48,66,.92);--ink:#fff3d2;--soft:#d3c6a6;--pink2:#5c3a52;--line:#5d4d6b;--olive-d:#c9d28f;--navbg:rgba(43,36,51,.95)}
+--bg:#fffbe3;--card:rgba(255,255,255,.88);--ink:#4b3f2e;--soft:#8a7d62;--pink:#ff7fbf;--pink2:#ffe0f0;--lemon:#ffe46b;--olive:#a9b25f;--olive-d:#66722a;--line:#f1dfa8;--navbg:rgba(255,251,227,.95);--hero:linear-gradient(135deg,#fff3a6,#ffc4e1)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#2b2433;--card:rgba(58,48,66,.92);--ink:#fff3d2;--soft:#d3c6a6;--pink2:#5c3a52;--line:#5d4d6b;--olive-d:#c9d28f;--navbg:rgba(43,36,51,.95);--hero:linear-gradient(135deg,#6b5a3a,#6e3a5a)}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#2b2433;--card:rgba(58,48,66,.92);--ink:#fff3d2;--soft:#d3c6a6;--pink2:#5c3a52;--line:#5d4d6b;--olive-d:#c9d28f;--navbg:rgba(43,36,51,.95);--hero:linear-gradient(135deg,#6b5a3a,#6e3a5a)}
 *,*::before,*::after{box-sizing:inherit}
 html{scroll-padding-top:calc(60px + env(safe-area-inset-top,0px));scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:'Fredoka','Segoe UI',sans-serif;line-height:1.5}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:19;background:var(--navbg)}
-.motif{position:fixed;inset:0;z-index:-1;background:url(images/motif.webp) 0 0/300px repeat;opacity:.26;pointer-events:none}
-img{max-width:100%}a{color:inherit}
+a{color:inherit}
 .nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--navbg);backdrop-filter:blur(8px);border-bottom:2px solid var(--line);display:flex;align-items:center;gap:8px;padding:8px 12px}
 .nav b{font-size:1.5rem}.nav nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;justify-content:center}
 .nav a{text-decoration:none;white-space:nowrap;padding:6px 14px;border-radius:99px;background:var(--pink2);font-size:.9rem}
 main{max-width:640px;margin:0 auto;padding:14px 14px 120px}
-.banner{width:100%;display:block;border-radius:24px;border:3px solid #fff;box-shadow:0 6px 0 var(--pink2)}
+.hero{height:150px;border-radius:24px;border:3px solid #fff;box-shadow:0 6px 0 var(--pink2);background:var(--hero);display:flex;align-items:center;justify-content:center;gap:18px;font-size:2.4rem}
 .prof{text-align:center;margin-top:-54px;position:relative}
-.ava{width:108px;height:108px;border-radius:50%;border:4px solid #fff;background:#fff;box-shadow:0 4px 0 var(--lemon)}
+.ava{width:108px;height:108px;border-radius:50%;border:4px solid #fff;background:var(--lemon);box-shadow:0 4px 0 var(--pink2);display:grid;place-items:center;font-size:3.2rem;margin:0 auto}
 h1{font-family:'Patrick Hand',cursive;font-size:2.6rem;line-height:1.1;margin:4px 0 0;color:var(--olive-d)}
 .tag{margin:0;color:var(--soft)}
 .badges{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin:12px 0}
@@ -85,9 +84,11 @@ footer{text-align:center;margin-top:36px;color:var(--soft)}footer a{margin:0 6px
 </style>
 </head>
 <body>
-<div class="motif"></div>
 <header class="nav"><b>🍋</b><nav><a href="#pricelist">Pricelist</a><a href="#payment">Payment</a><a href="#testimoni">Testimoni</a><a href="#snk">SNK</a></nav></header>
 <main>
+<div class="hero" aria-hidden="true"><span>🎀</span><span>🍋</span><span>✨</span></div>
+<div class="prof">
+<div class="ava" aria-hidden="true">🍋</div>
 <h1>Velly Mart</h1>
 <p class="tag">toko yang baik dan lucu!</p>
 <div class="badges"><span>✨ Trusted</span><span>⚡ Respon cepat</span><span>🎀 Open tiap hari</span></div>
@@ -382,7 +383,16 @@ Private|1 bulan:35
 300 Peserta|1 jam:15,1 hari:35,7 hari:100,1 bulan:185
 500 Peserta|1 jam:25,1 hari:65,7 hari:250,1 bulan:350
 1000 Peserta|1 jam:45,1 hari:115,7 hari:335,1 bulan:500
-
+@w Wording Design
+*Wording Design
+|Tanya admin:?
+*Header / Banner
+|Tanya admin:?
+*Pricelist Design
+|Tanya admin:?
+*Payment Design
+|Tanya admin:?
+`;
 var CATS=[],ITEMS=[],cart={},cat="s",q="",$=function(i){return document.getElementById(i)};
 (function(){var c,a;DATA.split("\n").forEach(function(l){l=l.trim();if(!l)return;
  if(l[0]=="@"){var k=l.indexOf(" ");c={k:l.slice(1,k),t:l.slice(k+1),apps:[]};CATS.push(c)}
