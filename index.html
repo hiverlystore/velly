@@ -1,2443 +1,456 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Velly Mart — Toko Aplikasi Premium yang Baik & Lucu!</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --lemon-bg: #FFFCE6;
-      --lemon-soft: #FFF5B8;
-      --pink-soft: #FFD6EC;
-      --pink-main: #FF94CC;
-      --pink-dark: #E0529C;
-      --matcha-soft: #E5ECC9;
-      --matcha-main: #A3B565;
-      --matcha-dark: #6D7D36;
-      --ink-brown: #5A464C;
-    }
-
-    body {
-      font-family: 'Quicksand', sans-serif;
-      background-color: var(--lemon-bg);
-      color: var(--ink-brown);
-      background-image:
-        radial-gradient(circle at 12% 18%, rgba(255, 174, 215, 0.32) 0%, transparent 26%),
-        radial-gradient(circle at 88% 12%, rgba(255, 245, 184, 0.75) 0%, transparent 30%),
-        radial-gradient(circle at 82% 85%, rgba(163, 181, 101, 0.22) 0%, transparent 28%);
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
-
-    h1, h2, h3, .font-display {
-      font-family: 'Fredoka', sans-serif;
-    }
-
-    .kawaii-card {
-      background: rgba(255, 255, 255, 0.92);
-      border: 2.5px solid #FAD2E6;
-      border-radius: 24px;
-      box-shadow: 0 8px 0 rgba(255, 174, 215, 0.45);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .kawaii-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 11px 0 rgba(255, 148, 204, 0.5);
-    }
-
-    .kawaii-btn-pink {
-      background: linear-gradient(180deg, #FFB5DC 0%, #FF8DC7 100%);
-      color: #FFFFFF;
-      border: 2px solid #FFFFFF;
-      box-shadow: 0 4px 0 #E0529C;
-      transition: all 0.15s ease;
-    }
-    .kawaii-btn-pink:active {
-      transform: translateY(3px);
-      box-shadow: 0 1px 0 #E0529C;
-    }
-
-    .kawaii-btn-matcha {
-      background: linear-gradient(180deg, #B7C979 0%, #99AC58 100%);
-      color: #FFFFFF;
-      border: 2px solid #FFFFFF;
-      box-shadow: 0 4px 0 #6D7D36;
-      transition: all 0.15s ease;
-    }
-    .kawaii-btn-matcha:active {
-      transform: translateY(3px);
-      box-shadow: 0 1px 0 #6D7D36;
-    }
-
-    .kawaii-btn-lemon {
-      background: linear-gradient(180deg, #FFF7C2 0%, #FFE875 100%);
-      color: #6B5326;
-      border: 2px solid #FFFFFF;
-      box-shadow: 0 4px 0 #D9B738;
-      transition: all 0.15s ease;
-    }
-    .kawaii-btn-lemon:active {
-      transform: translateY(3px);
-      box-shadow: 0 1px 0 #D9B738;
-    }
-
-    .nav-pill.active {
-      background: #FF94CC;
-      color: #FFFFFF;
-      box-shadow: 0 3px 0 #D95B9C;
-    }
-
-    .cat-pill.active {
-      background: #A3B565;
-      color: #FFFFFF;
-      border-color: #6D7D36;
-      box-shadow: 0 3px 0 #6D7D36;
-    }
-
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-7px) rotate(3deg); }
-    }
-    .animate-float {
-      animation: floatSlow 3.5s ease-in-out infinite;
-    }
-
-    /* Custom Scrollbar */
-    ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-track { background: #FFF5B8; }
-    ::-webkit-scrollbar-thumb { background: #FF94CC; border-radius: 999px; }
-  </style>
+<meta charset="utf-8">
+<title>Velly Mart</title>
+<meta name="description" content="Katalog toko online Velly Mart: pricelist aplikasi premium dan jasa wording design.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Patrick+Hand&display=swap">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#fffbe3;--card:rgba(255,255,255,.88);--ink:#4b3f2e;--soft:#8a7d62;--pink:#ff7fbf;--pink2:#ffe0f0;--lemon:#ffe46b;--olive:#a9b25f;--olive-d:#66722a;--line:#f1dfa8;--navbg:rgba(255,251,227,.95)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#2b2433;--card:rgba(58,48,66,.92);--ink:#fff3d2;--soft:#d3c6a6;--pink2:#5c3a52;--line:#5d4d6b;--olive-d:#c9d28f;--navbg:rgba(43,36,51,.95)}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#2b2433;--card:rgba(58,48,66,.92);--ink:#fff3d2;--soft:#d3c6a6;--pink2:#5c3a52;--line:#5d4d6b;--olive-d:#c9d28f;--navbg:rgba(43,36,51,.95)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:calc(60px + env(safe-area-inset-top,0px));scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Fredoka','Segoe UI',sans-serif;line-height:1.5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:19;background:var(--navbg)}
+.motif{position:fixed;inset:0;z-index:-1;background:url(images/motif.webp) 0 0/300px repeat;opacity:.26;pointer-events:none}
+img{max-width:100%}a{color:inherit}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--navbg);backdrop-filter:blur(8px);border-bottom:2px solid var(--line);display:flex;align-items:center;gap:8px;padding:8px 12px}
+.nav b{font-size:1.5rem}.nav nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;justify-content:center}
+.nav a{text-decoration:none;white-space:nowrap;padding:6px 14px;border-radius:99px;background:var(--pink2);font-size:.9rem}
+main{max-width:640px;margin:0 auto;padding:14px 14px 120px}
+.banner{width:100%;display:block;border-radius:24px;border:3px solid #fff;box-shadow:0 6px 0 var(--pink2)}
+.prof{text-align:center;margin-top:-54px;position:relative}
+.ava{width:108px;height:108px;border-radius:50%;border:4px solid #fff;background:#fff;box-shadow:0 4px 0 var(--lemon)}
+h1{font-family:'Patrick Hand',cursive;font-size:2.6rem;line-height:1.1;margin:4px 0 0;color:var(--olive-d)}
+.tag{margin:0;color:var(--soft)}
+.badges{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin:12px 0}
+.badges span{background:var(--card);border:2px solid var(--line);border-radius:99px;padding:3px 12px;font-size:.85rem}
+.soc{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.soc a{display:flex;flex-direction:column;align-items:center;text-decoration:none;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:10px 4px;font-size:.78rem;transition:transform .15s}
+.soc a:hover{transform:translateY(-2px)}.soc i{font-style:normal;font-size:1.5rem}
+.cta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.btn{display:block;width:100%;text-align:center;text-decoration:none;border:0;background:var(--pink);color:#fff;font:inherit;font-weight:600;border-radius:16px;padding:12px;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.12)}
+.btn.alt{background:var(--olive)}.btn:active{transform:translateY(2px);box-shadow:none}
+section{margin-top:36px}
+.h{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.h i{font-style:normal;background:var(--lemon);width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:1.4rem;transform:rotate(-6deg);flex:none}
+.h h2{margin:0;font-family:'Patrick Hand',cursive;font-size:2rem;line-height:1;color:var(--olive-d)}
+.h small{color:var(--soft);font-size:.85rem}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px}
+.muted{color:var(--soft);font-size:.9rem}
+.note{background:var(--pink2);border-radius:14px;padding:10px 12px;margin-bottom:12px;font-size:.88rem}
+input[type=text]{width:100%;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:12px 14px;font:inherit}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 2px;scrollbar-width:none}
+.tab{flex:none;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 16px;font:inherit;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--pink);border-color:var(--pink);color:#fff}
+details{background:var(--card);border:2px solid var(--line);border-radius:18px;margin-bottom:10px;overflow:hidden}
+summary{cursor:pointer;padding:10px 14px;display:flex;align-items:center;gap:12px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"⌄";margin-left:auto;font-size:1.3rem;color:var(--soft);transition:transform .25s}
+details[open]>summary::after{transform:rotate(180deg)}
+details[open]>summary{background:var(--pink2)}
+.lt{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;font-weight:600;background:var(--lemon);color:#4b3f2e;flex:none}
+details:nth-of-type(3n+2) .lt{background:var(--pink2);color:var(--pink)}details:nth-of-type(3n) .lt{background:var(--olive);color:#fff}
+summary b{display:block;line-height:1.2}summary small{color:var(--soft)}
+details h4{margin:12px 14px 2px;font-family:'Patrick Hand',cursive;font-size:1.25rem;color:var(--olive-d)}
+.item{display:flex;align-items:center;gap:10px;padding:8px 14px;border-bottom:1px dashed var(--line)}
+.item:last-child{border:0;padding-bottom:12px}.item>span:first-child{flex:1}
+.price{background:var(--pink2);border-radius:99px;padding:2px 10px;font-weight:600;font-size:.88rem;white-space:nowrap}
+.ctl{display:flex;align-items:center;gap:6px;min-width:84px;justify-content:flex-end}
+.add,.st{width:34px;height:34px;border:0;border-radius:50%;background:var(--lemon);color:#4b3f2e;font:inherit;font-size:1.2rem;cursor:pointer;line-height:1}
+.st{width:30px;height:30px;font-size:1.1rem}.add:active,.st:active{transform:scale(.9)}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.steps div{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px;font-size:.9rem}
+.steps b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--olive);color:#fff;margin-right:6px;font-size:.8rem}
+.list{margin:0;padding:6px 14px 14px 36px}.list li{margin-bottom:6px}
+.bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));width:min(612px,calc(100% - 24px));z-index:15;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--pink);color:#fff;border:0;border-radius:20px;padding:12px 18px;font:inherit;font-weight:600;cursor:pointer;box-shadow:0 6px 0 rgba(0,0,0,.15)}
+.bar[hidden],.sheet[hidden]{display:none}
+.sheet{position:fixed;inset:0;z-index:30;display:flex;align-items:flex-end;justify-content:center}
+.ov{position:absolute;inset:0;background:rgba(40,30,20,.5)}
+.pan{position:relative;width:min(640px,100%);max-height:88%;overflow:auto;background:var(--bg);border-radius:26px 26px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));animation:up .25s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.hd{display:flex;justify-content:space-between;align-items:center;font-size:1.2rem;margin-bottom:8px}
+.x{border:0;background:var(--pink2);color:var(--ink);width:34px;height:34px;border-radius:50%;cursor:pointer;font:inherit}
+.row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:.92rem}.row span{flex:1}
+.tot{display:flex;justify-content:space-between;align-items:center;margin:12px 0 8px;font-size:1.1rem}.tot b{font-size:1.5rem;color:var(--pink)}
+.pan .btn{margin-top:10px}
+#toast{position:fixed;left:50%;top:calc(70px + env(safe-area-inset-top,0px));transform:translateX(-50%);background:var(--olive-d);color:#fff;border-radius:99px;padding:6px 16px;z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+footer{text-align:center;margin-top:36px;color:var(--soft)}footer a{margin:0 6px}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.pan{animation:none}html{scroll-behavior:auto}}
+</style>
 </head>
-<body class="pb-24">
-
-  <!-- Dekorasi Mengambang -->
-  <div class="pointer-events-none fixed inset-0 z-0 overflow-hidden opacity-60">
-    <span class="absolute top-20 left-6 text-2xl animate-float">🍋</span>
-    <span class="absolute top-36 right-8 text-2xl animate-float" style="animation-delay: 1s;">🎀</span>
-    <span class="absolute bottom-28 left-10 text-2xl animate-float" style="animation-delay: 1.7s;">⭐</span>
-    <span class="absolute bottom-20 right-12 text-2xl animate-float" style="animation-delay: 0.6s;">🍰</span>
-  </div>
-
-  <!-- Header & Navigasi -->
-  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b-2 border-pink-200 shadow-sm">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <!-- Logo Brand -->
-      <button onclick="switchTab('beranda')" class="flex items-center gap-2.5 text-left group">
-        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-yellow-200 via-pink-200 to-lime-200 border-2 border-pink-300 flex items-center justify-center shadow-sm group-hover:scale-105 transition">
-          <span class="text-2xl">🧸</span>
-        </div>
-        <div>
-          <div class="flex items-center gap-1.5">
-            <span class="font-display font-bold text-xl text-pink-500 tracking-wide">Velly Mart</span>
-            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-lime-100 text-lime-700 border border-lime-300">2026</span>
-          </div>
-          <p class="text-xs font-semibold text-amber-700/80">toko yang baik dan lucu! 🍋✨</p>
-        </div>
-      </button>
-
-      <!-- Menu Navigasi -->
-      <nav class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto max-w-full py-1">
-        <button onclick="switchTab('beranda')" id="tab-beranda" class="nav-pill active px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold text-pink-700 bg-pink-100/80 hover:bg-pink-200 transition whitespace-nowrap">
-          🏠 Beranda
-        </button>
-        <button onclick="switchTab('catalog')" id="tab-catalog" class="nav-pill px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold text-pink-700 bg-pink-100/80 hover:bg-pink-200 transition whitespace-nowrap">
-          🛍️ Aplikasi Premium
-        </button>
-        <button onclick="switchTab('catalog')" id="tab-catalog" class="nav-pill px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold text-pink-700 bg-pink-100/80 hover:bg-pink-200 transition whitespace-nowrap">
-           💛 Game
-        </button>
-        <button onclick="switchTab('rnk')" id="tab-rnk" class="nav-pill px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold text-pink-700 bg-pink-100/80 hover:bg-pink-200 transition whitespace-nowrap">
-          🎀 RNK
-        </button>
-        <button onclick="switchTab('snk')" id="tab-snk" class="nav-pill px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold text-pink-700 bg-pink-100/80 hover:bg-pink-200 transition whitespace-nowrap">
-          📜 SNK
-        </button>
-      </nav>
-
-      <!-- Tombol Keranjang -->
-      <button onclick="toggleCart(true)" class="kawaii-btn-pink px-4 py-2 rounded-full font-bold text-xs sm:text-sm flex items-center gap-2">
-        <span>🛒 Keranjang</span>
-        <span id="cart-badge" class="bg-white text-pink-600 px-2 py-0.5 rounded-full text-xs font-extrabold">0</span>
-      </button>
-    </div>
-  </header>
-
-  <main class="relative z-10 max-w-6xl mx-auto px-4 pt-6">
-
-    <!-- ==================== TAB 1: BERANDA ==================== -->
-    <section id="view-beranda" class="space-y-8">
-      <!-- Hero Banner Velly Mart -->
-      <div class="kawaii-card p-6 sm:p-8 bg-gradient-to-br from-[#FFF9CC] via-[#FFF0F7] to-[#F3F8E2] relative overflow-hidden">
-        <div class="grid md:grid-cols-12 gap-6 items-center">
-          <div class="md:col-span-7 space-y-4">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 border-2 border-lime-300 text-xs font-bold text-lime-800 shadow-sm">
-              <span>🏷️ CALL ME: velly</span>
-              <span>•</span>
-              <span>✨ Pricelist Resmi 2026</span>
-            </div>
-            <h1 class="font-display text-3xl sm:text-5xl font-bold text-pink-500 leading-tight drop-shadow-sm">
-              Selamat Datang di <span class="text-amber-500">Velly Mart!</span>
-            </h1>
-            <p class="text-sm sm:text-base font-semibold text-stone-600 leading-relaxed">
-              Toko aplikasi premium yang baik, amanah, bergaransi, dan super lucu! Tersedia <b>68+ aplikasi</b> mulai dari Streaming, AI & Edukasi, Editing, Musik, hingga VPN & Zoom dengan harga sesuai kesepakatan 2026.
-            </p>
-            <div class="flex flex-wrap gap-3 pt-1">
-              <button onclick="switchTab('catalog')" class="kawaii-btn-pink px-6 py-3 rounded-2xl font-bold text-sm sm:text-base">
-                🛍️ Lihat Semua Catalog (68 App)
-              </button>
-              <button onclick="switchTab('rnk')" class="kawaii-btn-lemon px-5 py-3 rounded-2xl font-bold text-sm sm:text-base">
-                🎀 Baca RNK & Cara Order
-              </button>
-            </div>
-          </div>
-
-          <!-- Ilustrasi Mascot Kawaii Velly & White Bear -->
-          <div class="md:col-span-5 flex flex-col items-center justify-center">
-            <div class="relative w-64 h-64 rounded-full bg-gradient-to-b from-yellow-100 to-pink-100 border-4 border-white shadow-lg flex flex-col items-center justify-center p-4 animate-float">
-              <div class="bg-white/95 border-2 border-pink-300 rounded-2xl px-3 py-1 text-xs font-bold text-pink-500 mb-2 shadow-sm">
-                💬 "hello cutie! mau app apa?"
-              </div>
-              <!-- Mascot Kawaii SVG -->
-              <svg viewBox="0 0 220 150" class="w-48 h-32">
-                <!-- Beruang Putih Pita Pink -->
-                <circle cx="52" cy="68" r="11" fill="#FFFFFF" stroke="#F3C6DC" stroke-width="3"/>
-                <circle cx="88" cy="68" r="11" fill="#FFFFFF" stroke="#F3C6DC" stroke-width="3"/>
-                <rect x="42" y="68" width="56" height="58" rx="26" fill="#FFFFFF" stroke="#F3C6DC" stroke-width="3"/>
-                <circle cx="60" cy="90" r="3" fill="#5A464C"/>
-                <circle cx="80" cy="90" r="3" fill="#5A464C"/>
-                <ellipse cx="55" cy="96" rx="5" ry="3" fill="#FFB5DC"/>
-                <ellipse cx="85" cy="96" rx="5" ry="3" fill="#FFB5DC"/>
-                <path d="M67 93 Q70 97 73 93" stroke="#5A464C" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-                <!-- Pita Pink Beruang -->
-                <polygon points="70,108 58,102 58,114" fill="#FF94CC"/>
-                <polygon points="70,108 82,102 82,114" fill="#FF94CC"/>
-                <circle cx="70" cy="108" r="4" fill="#E0529C"/>
-
-                <!-- Karakter Velly Rambut Lemon -->
-                <circle cx="152" cy="76" r="38" fill="#FFE680" stroke="#E8C547" stroke-width="3"/>
-                <circle cx="152" cy="84" r="27" fill="#FFF2F6"/>
-                <!-- Poni -->
-                <path d="M124 76 Q138 56 152 72 Q166 56 180 76" fill="#FFE680"/>
-                <!-- Jepit Bintang & Lemon -->
-                <circle cx="132" cy="62" r="5" fill="#FF94CC"/>
-                <circle cx="172" cy="62" r="5" fill="#A3B565"/>
-                <!-- Mata & Pipi -->
-                <circle cx="142" cy="85" r="3.5" fill="#5A464C"/>
-                <circle cx="162" cy="85" r="3.5" fill="#5A464C"/>
-                <circle cx="141" cy="84" r="1.2" fill="#FFFFFF"/>
-                <circle cx="161" cy="84" r="1.2" fill="#FFFFFF"/>
-                <ellipse cx="136" cy="92" rx="5" ry="3" fill="#FF94CC" opacity="0.75"/>
-                <ellipse cx="168" cy="92" rx="5" ry="3" fill="#FF94CC" opacity="0.75"/>
-                <path d="M149 93 Q152 97 155 93" stroke="#E0529C" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-                <!-- Baju Overall Pink & Kuning -->
-                <rect x="132" y="111" width="40" height="26" rx="10" fill="#FFB5DC" stroke="#FFFFFF" stroke-width="2"/>
-              </svg>
-              <!-- Name Tag Matcha -->
-              <div class="mt-1 px-4 py-1 rounded-xl bg-[#A3B565] text-white border-2 border-white shadow text-xs font-bold tracking-wider">
-                CALL ME: velly 🌿
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Keunggulan Toko -->
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div class="kawaii-card p-4 text-center bg-white">
-          <div class="text-3xl mb-1">⚡</div>
-          <h3 class="font-display font-bold text-pink-600 text-sm sm:text-base">Fast Proses</h3>
-          <p class="text-xs text-stone-500 mt-1">Order langsung diproses sat-set tanpa menunggu lama.</p>
-        </div>
-        <div class="kawaii-card p-4 text-center bg-white">
-          <div class="text-3xl mb-1">🛡️</div>
-          <h3 class="font-display font-bold text-lime-700 text-sm sm:text-base">Full Garansi</h3>
-          <p class="text-xs text-stone-500 mt-1">Garansi sesuai durasi & ketentuan S&K Velly Mart.</p>
-        </div>
-        <div class="kawaii-card p-4 text-center bg-white">
-          <div class="text-3xl mb-1">📋</div>
-          <h3 class="font-display font-bold text-amber-600 text-sm sm:text-base">Harga Resmi 2026</h3>
-          <p class="text-xs text-stone-500 mt-1">Mengikuti standar harga kesepakatan resmi 2026.</p>
-        </div>
-        <div class="kawaii-card p-4 text-center bg-white">
-          <div class="text-3xl mb-1">🧾</div>
-          <h3 class="font-display font-bold text-pink-600 text-sm sm:text-base">Auto Format Order</h3>
-          <p class="text-xs text-stone-500 mt-1">Pilih paket, otomatis jadi format order siap kirim!</p>
-        </div>
-      </div>
-
-      <!-- Aplikasi Best Seller di Beranda -->
-      <div class="space-y-4">
-        <div class="flex items-center justify-between">
-          <div>
-            <h2 class="font-display text-2xl font-bold text-pink-600">🌟 Aplikasi Paling Laris</h2>
-            <p class="text-xs sm:text-sm text-stone-500">Klik aplikasi untuk melihat pilihan paket & harga lengkap</p>
-          </div>
-          <button onclick="switchTab('catalog')" class="kawaii-btn-matcha px-4 py-2 rounded-xl text-xs sm:text-sm font-bold">
-            Semua Catalog →
-          </button>
-        </div>
-        <div id="featured-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
-      </div>
-    </section>
-
-    <!-- ==================== TAB 2: CATALOG APLIKASI PREMIUM ==================== -->
-    <section id="view-catalog" class="hidden space-y-6">
-      <div class="kawaii-card p-5 sm:p-6 bg-gradient-to-r from-[#FFF7C2] via-white to-[#FFE4F2]">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div>
-            <h2 class="font-display text-2xl sm:text-3xl font-bold text-pink-600">🛍️ Catalog Aplikasi Premium 2026</h2>
-            <p class="text-xs sm:text-sm text-stone-600 mt-1">
-              Total <span id="total-app-count" class="font-bold text-pink-600">68</span> aplikasi tersedia. Klik <b>"Pilih Paket"</b> untuk melihat semua variasi durasi & menambahkan ke keranjang.
-            </p>
-          </div>
-          <!-- Search Bar -->
-          <div class="relative w-full md:w-80">
-            <input
-              type="text"
-              id="search-input"
-              oninput="renderCatalog()"
-              placeholder="🔍 Cari Netflix, Canva, ChatGPT, CapCut..."
-              class="w-full px-4 py-2.5 rounded-2xl border-2 border-pink-300 bg-white text-sm font-semibold focus:outline-none focus:border-pink-500"
-            />
-          </div>
-        </div>
-
-        <!-- Filter Kategori -->
-        <div class="flex items-center gap-2 overflow-x-auto pt-4 pb-1">
-          <button onclick="setCategory('ALL')" data-cat="ALL" class="cat-pill active px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold border-2 border-lime-300 bg-white text-lime-800 whitespace-nowrap">
-            ✨ Semua (68)
-          </button>
-          <button onclick="setCategory('STREAMING')" data-cat="STREAMING" class="cat-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold border-2 border-lime-300 bg-white text-lime-800 whitespace-nowrap">
-            🎬 Streaming (25)
-          </button>
-          <button onclick="setCategory('EDUCATION')" data-cat="EDUCATION" class="cat-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold border-2 border-lime-300 bg-white text-lime-800 whitespace-nowrap">
-            🎓 Education & AI (16)
-          </button>
-          <button onclick="setCategory('EDITING')" data-cat="EDITING" class="cat-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold border-2 border-lime-300 bg-white text-lime-800 whitespace-nowrap">
-            🎨 Editing (16)
-          </button>
-          <button onclick="setCategory('MUSIC')" data-cat="MUSIC" class="cat-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold border-2 border-lime-300 bg-white text-lime-800 whitespace-nowrap">
-            🎵 Music (2)
-          </button>
-          <button onclick="setCategory('OTHER')" data-cat="OTHER" class="cat-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold border-2 border-lime-300 bg-white text-lime-800 whitespace-nowrap">
-            🧰 Other Apps (9)
-          </button>
-        </div>
-      </div>
-
-      <!-- Grid Catalog -->
-      <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-    </section>
-
-    <!-- ==================== TAB 3: RNK (RULES & KETENTUAN ORDER) ==================== -->
-    <section id="view-rnk" class="hidden space-y-6">
-      <div class="kawaii-card p-6 bg-gradient-to-r from-pink-100 via-yellow-50 to-lime-100">
-        <h2 class="font-display text-2xl sm:text-3xl font-bold text-pink-600">🎀 RNK — Rules & Panduan Order Velly Mart</h2>
-        <p class="text-xs sm:text-sm text-stone-600 mt-1">Harap baca rules & tata cara order berikut sebelum melakukan transaksi ya cutie! 🍋</p>
-      </div>
-      <div id="rnk-container" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
-    </section>
-
-    <!-- ==================== TAB 4: SNK (SYARAT & KETENTUAN GARANSI) ==================== -->
-    <section id="view-snk" class="hidden space-y-6">
-      <div class="kawaii-card p-6 bg-gradient-to-r from-lime-100 via-yellow-50 to-pink-100">
-        <h2 class="font-display text-2xl sm:text-3xl font-bold text-lime-700">📜 SNK — Syarat & Ketentuan Garansi</h2>
-        <p class="text-xs sm:text-sm text-stone-600 mt-1">Ketentuan penggunaan akun & klaim garansi resmi di Velly Mart ✨</p>
-      </div>
-      <div id="snk-container" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
-    </section>
-
-  </main>
-
-  <!-- ==================== MODAL PILIH PAKET APLIKASI ==================== -->
-  <div id="product-modal" class="fixed inset-0 z-50 hidden bg-black/45 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white border-4 border-pink-300 rounded-3xl max-w-2xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
-      <div class="p-5 bg-gradient-to-r from-yellow-100 via-pink-100 to-lime-100 border-b-2 border-pink-200 flex items-center justify-between">
-        <div class="flex items-center gap-3">
-          <span id="modal-icon" class="text-3xl bg-white w-12 h-12 rounded-2xl flex items-center justify-center border-2 border-pink-200">🎬</span>
-          <div>
-            <span id="modal-category" class="text-[11px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-lime-200 text-lime-800">STREAMING</span>
-            <h3 id="modal-title" class="font-display text-xl sm:text-2xl font-bold text-pink-600">Nama Aplikasi</h3>
-          </div>
-        </div>
-        <button onclick="closeProductModal()" class="w-9 h-9 rounded-full bg-white border-2 border-pink-300 text-pink-600 font-bold hover:bg-pink-100">✕</button>
-      </div>
-
-      <div id="modal-body" class="p-5 overflow-y-auto space-y-4 flex-1"></div>
-
-      <div class="p-4 bg-pink-50 border-t-2 border-pink-200 flex items-center justify-between">
-        <span class="text-xs font-semibold text-stone-500">Klik tombol <b>+ Keranjang</b> pada paket yang diinginkan</span>
-        <button onclick="closeProductModal(); toggleCart(true);" class="kawaii-btn-pink px-4 py-2 rounded-xl text-xs font-bold">
-          🛒 Buka Keranjang
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== DRAWER KERANJANG & FORMAT ORDER ==================== -->
-  <div id="cart-drawer" class="fixed inset-0 z-50 hidden bg-black/45 backdrop-blur-xs flex justify-end">
-    <div class="bg-[#FFFDF5] w-full max-w-md h-full border-l-4 border-pink-300 flex flex-col shadow-2xl">
-      <div class="p-4 bg-gradient-to-r from-pink-100 to-yellow-100 border-b-2 border-pink-200 flex items-center justify-between">
-        <h3 class="font-display text-xl font-bold text-pink-600">🛒 Keranjang & Format Order</h3>
-        <button onclick="toggleCart(false)" class="w-9 h-9 rounded-full bg-white border-2 border-pink-300 text-pink-600 font-bold">✕</button>
-      </div>
-
-      <div class="p-4 overflow-y-auto flex-1 space-y-4">
-        <!-- Daftar Item Keranjang -->
-        <div id="cart-items" class="space-y-2.5"></div>
-
-        <!-- Form Data Pembeli -->
-        <div class="bg-white p-4 rounded-2xl border-2 border-pink-200 space-y-3">
-          <h4 class="font-display font-bold text-sm text-pink-600">📝 Data Pemesanan</h4>
-          <div>
-            <label class="block text-xs font-bold text-stone-600 mb-1">Nama / Username Pembeli</label>
-            <input type="text" id="buyer-name" oninput="updateOrderPreview()" placeholder="Contoh: Zahra / @username" class="w-full px-3 py-2 rounded-xl border-2 border-pink-200 text-xs font-semibold focus:outline-none focus:border-pink-400" />
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-stone-600 mb-1">Email / No. HP (untuk Invite/Akun)</label>
-            <input type="text" id="buyer-contact" oninput="updateOrderPreview()" placeholder="Contoh: emailkamu@gmail.com" class="w-full px-3 py-2 rounded-xl border-2 border-pink-200 text-xs font-semibold focus:outline-none focus:border-pink-400" />
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-stone-600 mb-1">Metode Pembayaran</label>
-            <select id="payment-method" onchange="updateOrderPreview()" class="w-full px-3 py-2 rounded-xl border-2 border-pink-200 text-xs font-semibold bg-white focus:outline-none focus:border-pink-400">
-              <option value="QRIS All Payment">QRIS All Payment</option>
-              <option value="DANA">DANA</option>
-              <option value="GoPay">GoPay</option>
-              <option value="ShopeePay">ShopeePay</option>
-              <option value="SeaBank">SeaBank</option>
-              <option value="BCA">BCA</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-stone-600 mb-1">Catatan Tambahan (Opsional)</label>
-            <input type="text" id="buyer-note" oninput="updateOrderPreview()" placeholder="Contoh: Device Android / iOS" class="w-full px-3 py-2 rounded-xl border-2 border-pink-200 text-xs font-semibold focus:outline-none focus:border-pink-400" />
-          </div>
-        </div>
-
-        <!-- Preview Format Order Otomatis -->
-        <div class="bg-lime-50/90 p-3.5 rounded-2xl border-2 border-lime-300 space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="font-display font-bold text-xs text-lime-800">🧾 Format Order Otomatis</span>
-            <button onclick="copyOrderText()" class="px-2.5 py-1 rounded-lg bg-white border border-lime-400 text-[11px] font-bold text-lime-800 hover:bg-lime-100">
-              📋 Salin Teks
-            </button>
-          </div>
-          <pre id="order-preview" class="text-[11px] font-mono bg-white p-3 rounded-xl border border-lime-200 whitespace-pre-wrap text-stone-700"></pre>
-        </div>
-      </div>
-
-      <!-- Footer Checkout -->
-      <div class="p-4 bg-white border-t-2 border-pink-200 space-y-2.5">
-        <div class="flex items-center justify-between font-bold text-sm">
-          <span>Estimasi Total:</span>
-          <span id="cart-total" class="text-lg font-display text-pink-600">Rp 0</span>
-        </div>
-        <div class="grid grid-cols-2 gap-2">
-          <button onclick="checkoutWhatsApp()" class="kawaii-btn-matcha py-2.5 px-3 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5">
-            💬 Order via WA
-          </button>
-          <button onclick="checkoutTelegram()" class="kawaii-btn-pink py-2.5 px-3 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5">
-            ✈️ Order via Tele
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Toast Notifikasi -->
-  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-stone-800 text-white px-5 py-2.5 rounded-full text-xs font-bold shadow-lg"></div>
-
-  <script>
-    // =========================================================================
-    // 1. KONFIGURASI TOKO (EDIT NOMOR WA & USERNAME TELEGRAM KAMU DI SINI)
-    // =========================================================================
-    const STORE_CONFIG = {
-      storeName: "Velly Mart",
-      whatsappNumber: "6281234567890", // Ganti dengan nomor WA kamu (awali dengan 62)
-      telegramUsername: "vellymart"    // Ganti dengan username Telegram kamu (tanpa @)
-    };
-
-    // =========================================================================
-    // 2. DATA RNK (RULES & PANDUAN ORDER) — TAMBAH / EDIT DI SINI
-    // =========================================================================
-    const DATA_RNK = [
-      {
-        title: "1. Rules Order Velly Mart",
-        icon: "🎀",
-        theme: "pink",
-        points: [
-          "Wajib mengisi <b>Format Order</b> dengan lengkap dan benar sebelum melakukan pembayaran.",
-          "Transfer sesuai nominal total pesanan + bukti transfer (screenshot) wajib dikirim ke admin.",
-          "Pesanan diproses sesuai antrean setelah pembayaran terkonfirmasi masuk.",
-          "No hit & run! Pembatalan sepihak setelah akun dibuat tidak dapat di-refund."
-        ]
-      },
-      {
-        title: "2. Cara Order Mudah",
-        icon: "🛍️",
-        theme: "lemon",
-        points: [
-          "Buka menu <b>Catalog Aplikasi Premium</b> dan pilih aplikasi yang kamu inginkan.",
-          "Klik <b>Lihat Paket</b>, pilih durasi & tipe akun (Sharing / Private), lalu klik <b>+ Keranjang</b>.",
-          "Buka <b>Keranjang</b>, isi data pembeli, lalu klik <b>Order via WA</b> atau <b>Order via Tele</b>.",
-          "Lakukan pembayaran dan tunggu admin mengirimkan detail akun/invite kamu!"
-        ]
-      },
-      {
-        title: "3. Perbedaan Sharing vs Private",
-        icon: "🍋",
-        theme: "matcha",
-        points: [
-          "<b>Sharing (1P1U / 1P2U / 3U-8U):</b> Akun dipakai bersama sesuai batas slot user. Dilarang mengubah profil, password, atau login melebihi 1 device.",
-          "<b>Private:</b> Akun khusus milik kamu sendiri (1 pembeli 1 akun), lebih bebas atur profil dan minim limit.",
-          "<b>Famplan / Invite:</b> Menggunakan email pribadi kamu yang di-invite masuk ke grup keluarga resmi."
-        ]
-      },
-      {
-        title: "4. Jam Operasional & Proses",
-        icon: "⏰",
-        theme: "pink",
-        points: [
-          "Jam operasional toko: <b>08.00 – 23.00 WIB</b> setiap hari.",
-          "Estimasi proses normal: <b>5 – 20 menit</b> (bisa sedikit lebih lama saat antrean ramai atau gangguan server pusat).",
-          "Order di luar jam operasional akan langsung diproses pagi harinya."
-        ]
-      }
-    ];
-
-    // =========================================================================
-    // 3. DATA SNK (SYARAT & KETENTUAN GARANSI) — TAMBAH / EDIT DI SINI
-    // =========================================================================
-    const DATA_SNK = [
-      {
-        title: "1. Ketentuan Umum Akun",
-        icon: "📜",
-        theme: "matcha",
-        points: [
-          "Dilarang keras mengubah <b>email, password, paket langganan, atau metode pembayaran</b> pada akun sharing maupun akun dari seller.",
-          "Dilarang login lebih dari <b>1 perangkat (device)</b> kecuali paket All Device yang diizinkan.",
-          "Dilarang mengutak-atik profil member lain pada akun sharing."
-        ]
-      },
-      {
-        title: "2. Syarat Klaim Garansi",
-        icon: "🛡️",
-        theme: "pink",
-        points: [
-          "Garansi berlaku penuh selama masa aktif paket (kecuali paket tertulis <i>No Renew / No Replace</i>).",
-          "Wajib menyertakan <b>bukti screenshot kendala</b> + bukti transaksi saat mengajukan klaim garansi.",
-          "Proses replace/fix garansi membutuhkan waktu 1x24 jam (maksimal 2x24 jam jika terkendala stok/maintenance)."
-        ]
-      },
-      {
-        title: "3. Garansi Hangus (Void) Jika:",
-        icon: "⚠️",
-        theme: "lemon",
-        points: [
-          "Pembeli melanggar aturan login (login di banyak device, mengganti password, atau menghapus profil lain).",
-          "Akun terkena banned/hold akibat kesalahan penggunaan dari sisi pembeli.",
-          "Tidak memberikan bukti error yang jelas saat diminta admin."
-        ]
-      },
-      {
-        title: "4. Ketentuan Kebijakan Aplikasi Pusat",
-        icon: "✨",
-        theme: "matcha",
-        points: [
-          "Apabila terjadi update kebijakan resmi dari pihak aplikasi pusat (misal pembatasan household Netflix atau perubahan sistem invite), penyelesaian mengikuti solusi terbaik dari seller.",
-          "Membeli berarti dianggap telah membaca dan menyetujui seluruh <b>RNK & SNK Velly Mart</b>."
-        ]
-      }
-    ];
-
-    // =========================================================================
-    // 4. DATA CATALOG APLIKASI PREMIUM (68 APLIKASI — HARGA KESEPAKATAN 2026)
-    // =========================================================================
-    const CATALOG_APP_PREMIUM = [
-      // -------------------- STREAMING APPS (25) --------------------
-      {
-        id: "netflix",
-        name: "Netflix",
-        category: "STREAMING",
-        featured: true,
-        icon: "🎬",
-        note: "Range keuntungan No Renewal: harga dari FH +5k - 10k",
-        groups: [
-          {
-            title: "1P1U (1 Profile 1 User)",
-            items: [
-              { label: "1 Hari", price: 6000 },
-              { label: "3 Hari", price: 12000 },
-              { label: "7 Hari", price: 18000 },
-              { label: "14 Hari", price: 30000 },
-              { label: "1 Bulan", price: 45000 },
-              { label: "2 Bulan", price: 85000 },
-              { label: "3 Bulan", price: 125000 }
-            ]
-          },
-          {
-            title: "1P2U (1 Profile 2 User)",
-            items: [
-              { label: "1 Hari", price: 5000 },
-              { label: "3 Hari", price: 8000 },
-              { label: "7 Hari", price: 15000 },
-              { label: "14 Hari", price: 25000 },
-              { label: "1 Bulan", price: 30000 },
-              { label: "2 Bulan", price: 55000 },
-              { label: "3 Bulan", price: 85000 }
-            ]
-          },
-          {
-            title: "Paket Spesial & Private",
-            items: [
-              { label: "Sempriv 1 Bulan", price: 55000 },
-              { label: "Anti Limit 1 Bulan", price: 60000 },
-              { label: "SingleScreen 1 Bulan", price: 65000 },
-              { label: "Private 1 Bulan (RVISA)", price: 180000 },
-              { label: "Private 1 Bulan (LEGAL)", price: 200000 }
-            ]
-          }
-        ]
-      },
-      {
-        id: "amazon-prime",
-        name: "Amazon Prime Video",
-        category: "STREAMING",
-        featured: false,
-        icon: "📺",
-        groups: [
-          {
-            title: "Sharing",
-            items: [
-              { label: "1 Hari", price: 4000 },
-              { label: "3 Hari", price: 8000 },
-              { label: "7 Hari", price: 12000 },
-              { label: "1 Bulan (4U - 5U)", price: 15000 },
-              { label: "1 Bulan (3U)", price: 20000 },
-              { label: "1 Bulan (2U)", price: 25000 }
-            ]
-          },
-          {
-            title: "Private",
-            items: [
-              { label: "1 Bulan", price: 35000 }
-            ]
-          }
-        ]
-      },
-      {
-        id: "youtube",
-        name: "YouTube Premium",
-        category: "STREAMING",
-        featured: true,
-        icon: "▶️",
-        groups: [
-          {
-            title: "Famplan (Invite)",
-            items: [
-              { label: "1 Bulan", price: 12000 },
-              { label: "2 Bulan", price: 20000 }
-            ]
-          },
-          {
-            title: "Indplan & Mixplan",
-            items: [
-              { label: "Indplan 1 Bulan", price: 20000 },
-              { label: "Indplan 3 Bulan (Renew)", price: 45000 },
-              { label: "Indplan 3 Bulan (No Renew)", price: 60000 },
-              { label: "Mixplan 3 Bulan", price: 45000 },
-              { label: "Mixplan 4 Bulan", price: 55000 }
-            ]
-          }
-        ]
-      },
-      {
-        id: "vidio",
-        name: "Vidio Premier",
-        category: "STREAMING",
-        featured: false,
-        icon: "⚽",
-        note: "Vidio Private TV Only bisa disesuaikan +5k - 15k dari harga FH",
-        groups: [
-          {
-            title: "Sharing 2U & Private (All Devices)",
-            items: [
-              { label: "Sharing 2U 1 Hari", price: 10000 },
-              { label: "Sharing 2U 3 Hari", price: 15000 },
-              { label: "Sharing 2U 7 Hari", price: 20000 },
-              { label: "Sharing 2U 1 Bulan", price: 35000 },
-              { label: "Private 1 Hari", price: 12000 },
-              { label: "Private 3 Hari", price: 18000 },
-              { label: "Private 7 Hari", price: 25000 },
-              { label: "Private 1 Bulan", price: 55000 }
-            ]
-          },
-          {
-            title: "Mobile Only (Sharing 2U & Private)",
-            items: [
-              { label: "Sharing 2U 1 Hari", price: 7000 },
-              { label: "Sharing 2U 3 Hari", price: 12000 },
-              { label: "Sharing 2U 7 Hari", price: 18000 },
-              { label: "Sharing 2U 1 Bulan", price: 30000 },
-              { label: "Private 1 Hari", price: 10000 },
-              { label: "Private 3 Hari", price: 15000 },
-              { label: "Private 7 Hari", price: 20000 },
-              { label: "Private 1 Bulan", price: 40000 }
-            ]
-          },
-          {
-            title: "TV Only (Sharing 2U & Private)",
-            items: [
-              { label: "Sharing 2U 1 Hari", price: 5000 },
-              { label: "Sharing 2U 3 Hari", price: 10000 },
-              { label: "Sharing 2U 7 Hari", price: 15000 },
-              { label: "Sharing 2U 1 Bulan", price: 25000 },
-              { label: "Private 1 Hari", price: 8000 },
-              { label: "Private 3 Hari", price: 12000 },
-              { label: "Private 7 Hari", price: 20000 },
-              { label: "Private 1 Bulan", price: 35000 }
-            ]
-          },
-          {
-            title: "Platinum Extra & Ultimate",
-            items: [
-              { label: "Platinum Extra Private 1B (Alldev)", price: 70000 },
-              { label: "Platinum Extra Private 1B (Mobile)", price: 50000 },
-              { label: "Ultimate Sharing 1B (Alldev)", price: 87000 },
-              { label: "Ultimate Sharing 1B (Mobile)", price: 55000 },
-              { label: "Ultimate Private 1B (Alldev)", price: 165000, priceText: "Rp 165k - 175k" },
-              { label: "Ultimate Private 1B (Mobile)", price: 95000 }
-            ]
-          }
-        ]
-      },
-      {
-        id: "disney-plus",
-        name: "Disney+ Hotstar",
-        category: "STREAMING",
-        featured: true,
-        icon: "🏰",
-        note: "Disney Private bisa disesuaikan +5k - 15k dari harga FH",
-        groups: [
-          {
-            title: "Premium Plan (Sharing)",
-            items: [
-              { label: "1 Hari (6U)", price: 5000 },
-              { label: "3 Hari (6U)", price: 12000 },
-              { label: "5 Hari (6U)", price: 15000 },
-              { label: "7 Hari (6U)", price: 20000 },
-              { label: "1 Hari (3U)", price: 10000 },
-              { label: "3 Hari (3U)", price: 15000 },
-              { label: "5 Hari (3U)", price: 20000 },
-              { label: "7 Hari (3U)", price: 25000 },
-              { label: "1 Bulan (6U)", price: 35000 },
-              { label: "1 Bulan (5U)", price: 40000 },
-              { label: "1 Bulan (4U)", price: 46000 },
-              { label: "1 Bulan (3U)", price: 60000 }
-            ]
-          },
-          {
-            title: "Basic Plan & Private",
-            items: [
-              { label: "Basic 1 Hari (3U)", price: 4000 },
-              { label: "Basic 3 Hari (3U)", price: 9000 },
-              { label: "Basic 5 Hari (3U)", price: 13000 },
-              { label: "Basic 7 Hari (3U)", price: 16000 },
-              { label: "Basic 1 Bulan (3U)", price: 35000 },
-              { label: "Basic 1 Bulan (2U)", price: 45000 },
-              { label: "Private 1 Bulan (Basic)", price: 90000 },
-              { label: "Private 1 Bulan (Premium)", price: 160000 }
-            ]
-          }
-        ]
-      },
-      {
-        id: "hbo",
-        name: "HBO / Max",
-        category: "STREAMING",
-        featured: false,
-        icon: "🎞️",
-        groups: [
-          {
-            title: "HBO Standar Sharing",
-            items: [
-              { label: "1 Hari", price: 5000 },
-              { label: "3 Hari", price: 8000 },
-              { label: "7 Hari", price: 15000 },
-              { label: "1 Bulan", price: 25000 }
-            ]
-          },
-          {
-            title: "HBO Ultimate / Premium",
-            items: [
-              { label: "Sharing (8U) 1 Hari", price: 7000 },
-              { label: "Sharing (8U) 3 Hari", price: 12000 },
-              { label: "Sharing (8U) 7 Hari", price: 20000 },
-              { label: "Sharing 1 Bulan", price: 35000 },
-              { label: "Anlim 1 Hari", price: 8000 },
-              { label: "Anlim 3 Hari", price: 18000 },
-              { label: "Anlim 7 Hari", price: 25000 },
-              { label: "Anlim Sharing 1 Bulan", price: 45000 }
-            ]
-          },
-          {
-            title: "HBO Private",
-            items: [
-              { label: "Private Standar 1 Bulan", price: 75000 },
-              { label: "Private Ultimate/Premium 1 Bulan", price: 125000 }
-            ]
-          }
-        ]
-      },
-      {
-        id: "viu",
-        name: "Viu Premium",
-        category: "STREAMING",
-        featured: false,
-        icon: "💛",
-        groups: [
-          {
-            title: "Viu Private Anlim",
-            items: [
-              { label: "1 Hari", price: 3000 },
-              { label: "3 Hari", price: 6000 },
-              { label: "7 Hari", price: 10000 },
-              { label: "1 Bulan", price: 15000 },
-              { label: "2 Bulan", price: 20000 },
-              { label: "3 Bulan", price: 25000 },
-              { label: "6 Bulan", price: 40000 },
-              { label: "1 Tahun", price: 50000 }
-            ]
-          },
-          {
-            title: "Viu Private Biasa",
-            items: [
-              { label: "1 Hari", price: 2000 },
-              { label: "3 Hari", price: 4000 },
-              { label: "7 Hari", price: 8000 },
-              { label: "1 Bulan", price: 10000 },
-              { label: "2 Bulan", price: 15000 },
-              { label: "3 Bulan", price: 20000 },
-              { label: "6 Bulan", price: 30000 },
-              { label: "1 Tahun", price: 40000 }
-            ]
-          }
-        ]
-      },
-      {
-        id: "youku",
-        name: "Youku VIP",
-        category: "STREAMING",
-        featured: false,
-        icon: "🌸",
-        groups: [
-          {
-            title: "Sharing & Private",
-            items: [
-              { label: "Sharing 1 Hari", price: 4000 },
-              { label: "Sharing 3 Hari", price: 7000 },
-              { label: "Sharing 7 Hari", price: 10000 },
-              { label: "Sharing 1 Bulan", price: 15000 },
-              { label: "Sharing 3 Bulan", price: 25000 },
-              { label: "Sharing 1 Tahun", price: 45000 },
-              { label: "Private 1 Bulan", price: 45000 },
-              { label: "Private 3 Bulan", price: 85000 },
-              { label: "Private 1 Tahun", price: 245000 }
-            ]
-          }
-        ]
-      },
-      {
-        id: "loklok",
-        name: "Loklok VIP",
-        category: "STREAMING",
-        featured: false,
-        icon: "🍿",
-        note: "Loklok Private bisa disesuaikan +5k - 15k dari harga FH",
-        groups: [
-          {
-            title: "Basic Sharing",
-            items: [
-              { label: "1 Hari (3U)", price: 5000 },
-              { label: "3 Hari (3U)", price: 8000 },
-              { label: "5 Hari (3U)", price: 11000 },
-              { label: "7 Hari (3U)", price: 15000 },
-              { label: "1 Bulan (4U)", price: 25000 },
-              { label: "1 Bulan (3U)", price: 27000 }
-            ]
-          },
-          {
-            title: "Standard Sharing & Private",
-            items: [
-              { label: "Standard Sharing 1 Hari", price: 8000 },
-              { label: "Standard Sharing 3 Hari", price: 12000 },
-              { label: "Standard Sharing 7 Hari", price: 17000 },
-              { label: "Standard Sharing 14 Hari", price: 26000 },
-              { label: "Standard Sharing 1 Bulan", price: 30000 },
-              { label: "Basic Private 1 Hari", price: 7000 },
-              { label: "Basic Private 3 Hari", price: 15000 },
-              { label: "Basic Private 7 Hari", price: 20000 },
-              { label: "Basic Private 11 Hari", price: 25000 },
-              { label: "Basic Private 1 Bulan", price: 60000 },
-              { label: "Standard Private 1 Bulan", price: 80000, priceText: "Rp 80k - 85k" }
-            ]
-          }
-        ]
-      },
-      {
-        id: "wetv",
-        name: "WeTV VIP",
-        category: "STREAMING",
-        featured: false,
-        icon: "🧡",
-        groups: [
-          {
-            title: "Sharing & Private",
-            items: [
-              { label: "Sharing 1 Hari (6U)", price: 5000 },
-              { label: "Sharing 3 Hari (6U)", price: 7000 },
-              { label: "Sharing 7 Hari (6U)", price: 10000 },
-              { label: "Sharing 1 Bulan (8U)", price: 14000 },
-              { label: "Sharing 1 Bulan (5U-6U)", price: 15000 },
-              { label: "Sharing 1 Bulan (3U/Anlim)", price: 25000 },
-              { label: "Sharing 3 Bulan (5U-6U)", price: 30000 },
-              { label: "Private 1 Bulan", price: 40000 }
-            ]
-          }
-        ]
-      },
-      {
-        id: "iqiyi",
-        name: "iQIYI VIP",
-        category: "STREAMING",
-        featured: false,
-        icon: "💚",
-        groups: [
-          {
-            title: "Sharing Standard",
-            items: [
-              { label: "1 Hari (5U)", price: 4000 },
-              { label: "3 Hari (5U)", price: 8000 },
-              { label: "5 Hari (5U)", price: 10000 },
-              { label: "1 Bulan", price: 15000 },
-              { label: "1 Bulan (Anlim)", price: 25000 },
-              { label: "3 Bulan", price: 30000 },
-              { label: "1 Tahun", price: 40000 }
-            ]
-          },
-          {
-            title: "Sharing Premium & Private",
-            items: [
-              { label: "Premium 1 Hari", price: 5000 },
-              { label: "Premium 3 Hari", price: 10000 },
-              { label: "Premium 5 Hari", price: 12000 },
-              { label: "Premium 7 Hari", price: 15000 },
-              { label: "Premium 1 Bulan", price: 25000 },
-              { label: "Premium 1 Bulan (Anlim)", price: 30000 },
-              { label: "Premium 3 Bulan", price: 40000 },
-              { label: "Premium 1 Tahun", price: 55000 },
-              { label: "Private Standar 1 Bulan", price: 40000 },
-              { label: "Private Premium 1 Bulan", price: 45000 }
-            ]
-          }
-        ]
-      },
-      {
-        id: "crunchyroll",
-        name: "Crunchyroll",
-        category: "STREAMING",
-        featured: false,
-        icon: "🍥",
-        groups: [
-          {
-            title: "Sharing & Private",
-            items: [
-              { label: "Sharing 7 Hari", price: 12000 },
-              { label: "Sharing 14 Hari", price: 16000 },
-              { label: "Sharing 1 Bulan", price: 20000 },
-              { label: "Sharing 1 Tahun", price: 35000 },
-              { label: "Private 7 Hari", price: 18000 },
-              { label: "Private 14 Hari", price: 24000 }
-            ]
-          }
-        ]
-      },
-      {
-        id: "bstation",
-        name: "Bstation (Bilibili)",
-        category: "STREAMING",
-        featured: false,
-        icon: "💙",
-        groups: [
-          {
-            title: "Sharing & Private",
-            items: [
-              { label: "Sharing 1 Hari", price: 5000 },
-              { label: "Sharing 3 Hari", price: 8000 },
-              { label: "Sharing 7 Hari", price: 11000 },
-              { label: "Sharing 1 Bulan", price: 15000 },
-              { label: "Sharing 3 Bulan", price: 25000 },
-              { label: "Sharing 1 Tahun", price: 45000 },
-              { label: "Private 1 Bulan", price: 40000 }
-            ]
-          }
-        ]
-      },
-      {
-        id: "rcti-plus",
-        name: "RCTI+",
-        category: "STREAMING",
-        featured: false,
-        icon: "📡",
-        groups: [
-          {
-            title: "Sharing & Private",
-            items: [
-              { label: "Sharing 1 Hari (2U)", price: 6000 },
-              { label: "Sharing 3 Hari (2U)", price: 12000 },
-              { label: "Sharing 7 Hari (2U)", price: 15000 },
-              { label: "Private 1 Hari", price: 8000 },
-              { label: "Private 3 Hari", price: 15000 },
-              { label: "Private 7 Hari", price: 24000 },
-              { label: "Private 1 Bulan", price: 35000 }
-            ]
-          }
-        ]
-      },
-      {
-        id: "vision-plus",
-        name: "Vision+",
-        category: "STREAMING",
-        featured: false,
-        icon: "🏟️",
-        groups: [
-          {
-            title: "PayTV & Add-On",
-            items: [
-              { label: "Sharing PayTV 1 Hari (2U)", price: 6000 },
-              { label: "Sharing PayTV 3 Hari (2U)", price: 10000 },
-              { label: "Sharing PayTV 7 Hari (2U)", price: 15000 },
-              { label: "Sharing PayTV 1 Bulan", price: 25000 },
-              { label: "Private PayTV 1 Hari", price: 10000 },
-              { label: "Private PayTV 3 Hari", price: 15000 },
-              { label: "Private PayTV 7 Hari", price: 20000 },
-              { label: "Private PayTV 1 Bulan", price: 50000 },
-              { label: "beIN Sport", price: 15000, priceText: "+5k - 15k dari FH" },
-              { label: "Premium Xtream", price: 15000, priceText: "+5k - 15k dari FH" }
-            ]
-          }
-        ]
-      },
-      {
-        id: "gagaoolala",
-        name: "GagaOOLala",
-        category: "STREAMING",
-        featured: false,
-        icon: "🌈",
-        groups: [
-          {
-            title: "Sharing",
-            items: [
-              { label: "1 Hari", price: 5000 },
-              { label: "3 Hari", price: 7000 },
-              { label: "7 Hari", price: 12000 },
-              { label: "1 Bulan", price: 20000 },
-              { label: "3 Bulan", price: 30000 }
-            ]
-          }
-        ]
-      },
-      {
-        id: "mango-tv",
-        name: "Mango TV",
-        category: "STREAMING",
-        featured: false,
-        icon: "🥭",
-        groups: [
-          {
-            title: "Sharing",
-            items: [
-              { label: "1 Bulan", price: 15000 }
-            ]
-          }
-        ]
-      },
-      {
-        id: "melolo",
-        name: "Melolo",
-        category: "STREAMING",
-        featured: false,
-        icon: "🎭",
-        groups: [
-          {
-            title: "Sharing & Private",
-            items: [
-              { label: "Sharing 1 Hari", price: 8000 },
-              { label: "Sharing 7 Hari", price: 15000 },
-              { label: "Sharing 1 Bulan", price: 20000 },
-              { label: "Sharing 3 Bulan", price: 30000 },
-              { label: "Sharing 6 Bulan", price: 35000 },
-              { label: "Sharing 1 Tahun", price: 40000 },
-              { label: "Private 7 Hari", price: 30000 },
-              { label: "Private 1 Bulan", price: 55000 }
-            ]
-          }
-        ]
-      },
-      {
-        id: "dramawave",
-        name: "DramaWave",
-        category: "STREAMING",
-        featured: false,
-        icon: "🌊",
-        groups: [
-          {
-            title: "Login App & Web",
-            items: [
-              { label: "Sharing Login App 1 Hari", price: 15000 },
-              { label: "Sharing Login App 7 Hari", price: 55000 },
-              { label: "Private Login Web 7 Hari", price: 35000 },
-              { label: "Private Login Web 1 Bulan", price: 70000 }
-            ]
-          }
-        ]
-      },
-      {
-        id: "reelshort",
-        name: "ReelShort",
-        category: "STREAMING",
-        featured: false,
-        icon: "📱",
-        groups: [
-          {
-            title: "Sharing Login App",
-            items: [
-              { label: "1 Bulan", price: 20000 },
-              { label: "3 Bulan", price: 38000 },
-              { label: "6 Bulan", price: 58000 },
-              { label: "1 Tahun", price: 84000 }
-            ]
-          }
-        ]
-      },
-      {
-        id: "dramabox",
-        name: "DramaBox",
-        category: "STREAMING",
-        featured: false,
-        icon: "🎁",
-        groups: [
-          {
-            title: "Sharing",
-            items: [
-              { label: "7 Hari", price: 15000 },
-              { label: "1 Bulan", price: 25000 },
-              { label: "3 Bulan", price: 60000 }
-            ]
-          }
-        ]
-      },
-      {
-        id: "shortmax",
-        name: "ShortMax",
-        category: "STREAMING",
-        featured: false,
-        icon: "🎞️",
-        groups: [
-          {
-            title: "Login App & Login Web",
-            items: [
-              { label: "Sharing App 7 Hari", price: 20000 },
-              { label: "Sharing App 1 Bulan", price: 25000 },
-              { label: "Sharing App 3 Bulan", price: 45000 },
-              { label: "Sharing App 6 Bulan", price: 60000 },
-              { label: "Sharing App 1 Tahun", price: 90000 },
-              { label: "Sharing Web 7 Hari", price: 20000 },
-              { label: "Sharing Web 1 Bulan", price: 35000 },
-              { label: "Private Web 1 Bulan", price: 75000 }
-            ]
-          }
-        ]
-      },
-      {
-        id: "netshort",
-        name: "NetShort",
-        category: "STREAMING",
-        featured: false,
-        icon: "📽️",
-        groups: [
-          {
-            title: "Sharing Login Web",
-            items: [
-              { label: "7 Hari", price: 25000 },
-              { label: "1 Bulan", price: 40000 }
-            ]
-          }
-        ]
-      },
-      {
-        id: "viki",
-        name: "Rakuten Viki",
-        category: "STREAMING",
-        featured: false,
-        icon: "💙",
-        groups: [
-          {
-            title: "Sharing & Private",
-            items: [
-              { label: "Sharing 1 Bulan (Standard)", price: 18000 },
-              { label: "Sharing 1 Bulan (Plus)", price: 20000 },
-              { label: "Private 7 Hari", price: 18000 },
-              { label: "Private 1 Bulan (Standard)", price: 30000 },
-              { label: "Private 1 Bulan (Plus)", price: 40000 }
-            ]
-          }
-        ]
-      },
-      {
-        id: "drakor-id",
-        name: "Drakor.id",
-        category: "STREAMING",
-        featured: false,
-        icon: "🇰🇷",
-        groups: [
-          {
-            title: "Sharing & Private",
-            items: [
-              { label: "Sharing 1 Bulan", price: 15000 },
-              { label: "Sharing 3 Bulan", price: 35000 },
-              { label: "Sharing 1 Tahun", price: 45000 },
-              { label: "Private 1 Bulan", price: 30000 },
-              { label: "Private 3 Bulan", price: 40000 }
-            ]
-          }
-        ]
-      },
-
-      // -------------------- EDUCATION APPS (16) --------------------
-      {
-        id: "chatgpt-go",
-        name: "ChatGPT Go",
-        category: "EDUCATION",
-        featured: false,
-        icon: "🤖",
-        groups: [
-          {
-            title: "Sharing & Private",
-            items: [
-              { label: "Sharing 1 Hari", price: 6000 },
-              { label: "Sharing 3 Hari", price: 10000 },
-              { label: "Sharing 7 Hari", price: 15000 },
-              { label: "Sharing 1 Bulan", price: 35000 },
-              { label: "Sharing 3 Bulan", price: 80000 },
-              { label: "Private 1 Bulan", price: 65000 }
-            ]
-          }
-        ]
-      },
-      {
-        id: "chatgpt-plus",
-        name: "ChatGPT Plus",
-        category: "EDUCATION",
-        featured: true,
-        icon: "🧠",
-        groups: [
-          {
-            title: "Sharing 8U & 5U",
-            items: [
-              { label: "Sharing 8U 1 Hari", price: 10000 },
-              { label: "Sharing 8U 3 Hari", price: 15000 },
-              { label: "Sharing 8U 7 Hari", price: 20000 },
-              { label: "Sharing 8U 1 Bulan", price: 40000 },
-              { label: "Sharing 8U 3 Bulan", price: 85000 },
-              { label: "Sharing 5U 1 Hari", price: 15000 },
-              { label: "Sharing 5U 3 Hari", price: 20000 },
-              { label: "Sharing 5U 7 Hari", price: 30000 },
-              { label: "Sharing 5U 1 Bulan", price: 55000 }
-            ]
-          },
-          {
-            title: "Sharing 3U & Private",
-            items: [
-              { label: "Sharing 3U 1 Hari", price: 18000 },
-              { label: "Sharing 3U 3 Hari", price: 25000 },
-              { label: "Sharing 3U 7 Hari", price: 35000 },
-              { label: "Sharing 3U 1 Bulan", price: 65000 },
-              { label: "Private 1 Bulan", price: 170000 }
-            ]
-          }
-        ]
-      },
-      {
-        id: "claude-pro",
-        name: "Claude Pro",
-        category: "EDUCATION",
-        featured: false,
-        icon: "🟠",
-        note: "Claude Private bisa disesuaikan +5k - 15k dari harga FH",
-        groups: [
-          {
-            title: "Sharing & Private",
-            items: [
-              { label: "Sharing 5U 7 Hari", price: 60000 },
-              { label: "Sharing 5U 1 Bulan", price: 150000 },
-              { label: "Sharing 3U 7 Hari", price: 65000 },
-              { label: "Sharing 3U 1 Bulan", price: 170000 },
-              { label: "Private 7 Hari", price: 140000 },
-              { label: "Private 1 Bulan", price: 400000 }
-            ]
-          }
-        ]
-      },
-      {
-        id: "grok-ai",
-        name: "Grok AI",
-        category: "EDUCATION",
-        featured: false,
-        icon: "✖️",
-        groups: [
-          {
-            title: "Private",
-            items: [
-              { label: "7 Hari", price: 35000 },
-              { label: "1 Bulan", price: 15000, priceText: "+10k - 15k dari FH" }
-            ]
-          }
-        ]
-      },
-      {
-        id: "gemini-ai",
-        name: "Gemini AI",
-        category: "EDUCATION",
-        featured: false,
-        icon: "✨",
-        groups: [
-          {
-            title: "Sharing & Famplan/Invite",
-            items: [
-              { label: "Sharing 5U 1 Bulan", price: 25000 },
-              { label: "Famplan/Invite 1 Bulan", price: 25000 },
-              { label: "Famplan/Invite 2 Bulan", price: 40000 },
-              { label: "Famplan/Invite 3 Bulan", price: 55000 },
-              { label: "Famplan/Invite 6 Bulan", price: 95000 },
-              { label: "Famplan/Invite 1 Tahun", price: 120000 }
-            ]
-          }
-        ]
-      },
-      {
-        id: "kiro-ai",
-        name: "Kiro AI",
-        category: "EDUCATION",
-        featured: false,
-        icon: "⚡",
-        groups: [
-          {
-            title: "Private",
-            items: [
-              { label: "7 Hari", price: 10000, priceText: "+5k - 10k dari FH" },
-              { label: "14 Hari", price: 50000 },
-              { label: "1 Bulan", price: 15000, priceText: "+10k - 15k dari FH" }
-            ]
-          }
-        ]
-      },
-      {
-        id: "perplexity-ai",
-        name: "Perplexity AI",
-        category: "EDUCATION",
-        featured: false,
-        icon: "🔍",
-        groups: [
-          {
-            title: "Sharing 5U & Private",
-            items: [
-              { label: "Sharing 5U 1 Hari", price: 8000 },
-              { label: "Sharing 5U 3 Hari", price: 15000 },
-              { label: "Sharing 5U 7 Hari", price: 23000 },
-              { label: "Sharing 5U 1 Bulan", price: 40000 },
-              { label: "Private 1 Bulan", price: 25000, priceText: "+20k - 25k dari FH" }
-            ]
-          }
-        ]
-      },
-      {
-        id: "blackbox-ai",
-        name: "Blackbox AI",
-        category: "EDUCATION",
-        featured: false,
-        icon: "⬛",
-        groups: [
-          {
-            title: "Paket",
-            items: [
-              { label: "1 Bulan", price: 15000, priceText: "+10k - 15k dari FH" }
-            ]
-          }
-        ]
-      },
-      {
-        id: "microsoft-365",
-        name: "Microsoft 365",
-        category: "EDUCATION",
-        featured: false,
-        icon: "📊",
-        groups: [
-          {
-            title: "Famplan / Invite & Head",
-            items: [
-              { label: "Famplan/Invite 1 Bulan", price: 15000 },
-              { label: "Famplan/Invite 2 Bulan", price: 25000 },
-              { label: "Famplan/Invite 3 Bulan", price: 30000 },
-              { label: "Famplan/Invite 6 Bulan", price: 55000 },
-              { label: "Famplan/Invite 1 Tahun", price: 60000 },
-              { label: "Head 1 Bulan", price: 45000 }
-            ]
-          }
-        ]
-      },
-      {
-        id: "goodnotes-ios",
-        name: "GoodNotes iOS",
-        category: "EDUCATION",
-        featured: false,
-        icon: "📓",
-        groups: [
-          {
-            title: "Paket iOS",
-            items: [
-              { label: "1 Tahun", price: 30000 },
-              { label: "Lifetime (Garansi 6 Bulan)", price: 40000 },
-              { label: "Lifetime (Garansi 12 Bulan)", price: 45000 }
-            ]
-          }
-        ]
-      },
-      {
-        id: "duolingo-super",
-        name: "Duolingo Super",
-        category: "EDUCATION",
-        featured: false,
-        icon: "🦉",
-        groups: [
-          {
-            title: "Famplan / Invite",
-            items: [
-              { label: "1 Hari", price: 7000 },
-              { label: "3 Hari", price: 10000 },
-              { label: "7 Hari", price: 15000 },
-              { label: "1 Bulan", price: 20000 },
-              { label: "3 Bulan", price: 40000 },
-              { label: "6 Bulan", price: 70000 }
-            ]
-          },
-          {
-            title: "Individual Plan & Head",
-            items: [
-              { label: "Individual 14 Hari", price: 18000 },
-              { label: "Individual 1 Bulan", price: 30000 },
-              { label: "Individual 3 Bulan", price: 45000 },
-              { label: "Individual 6 Bulan", price: 60000 },
-              { label: "Head 1 Bulan", price: 45000 }
-            ]
-          }
-        ]
-      },
-      {
-        id: "quillbot",
-        name: "QuillBot Premium",
-        category: "EDUCATION",
-        featured: false,
-        icon: "🪶",
-        groups: [
-          {
-            title: "Sharing & Private",
-            items: [
-              { label: "Sharing 8U 7 Hari", price: 15000 },
-              { label: "Sharing 8U 1 Bulan", price: 25000 },
-              { label: "Sharing 5U 1 Hari", price: 5000 },
-              { label: "Sharing 5U 3 Hari", price: 7000 },
-              { label: "Sharing 5U 7 Hari", price: 15000 },
-              { label: "Sharing 5U 1 Bulan", price: 30000 },
-              { label: "Private 1 Bulan", price: 60000 }
-            ]
-          }
-        ]
-      },
-      {
-        id: "grammarly",
-        name: "Grammarly Premium",
-        category: "EDUCATION",
-        featured: false,
-        icon: "✍️",
-        groups: [
-          {
-            title: "Sharing 5U & 8U",
-            items: [
-              { label: "Sharing 5U 1 Hari", price: 6000 },
-              { label: "Sharing 5U 3 Hari", price: 10000 },
-              { label: "Sharing 5U 7 Hari", price: 25000 },
-              { label: "Sharing 8U 7 Hari", price: 20000 },
-              { label: "Sharing 8U 1 Bulan", price: 25000 },
-              { label: "Sharing 8U 2 Bulan", price: 35000 },
-              { label: "Sharing 8U 3 Bulan", price: 65000 },
-              { label: "Sharing 8U 1 Tahun", price: 75000 }
-            ]
-          },
-          {
-            title: "Private & Education",
-            items: [
-              { label: "Private 1 Bulan", price: 55000 },
-              { label: "Private 2 Bulan", price: 65000 },
-              { label: "Private 3 Bulan", price: 75000 },
-              { label: "Private 6 Bulan", price: 100000 },
-              { label: "Education 2 Bulan", price: 35000 }
-            ]
-          }
-        ]
-      },
-      {
-        id: "scribd",
-        name: "Scribd",
-        category: "EDUCATION",
-        featured: false,
-        icon: "📚",
-        note: "Private durasi di atas 1 bulan: +10k - 15k dari harga FH",
-        groups: [
-          {
-            title: "Sharing & Private",
-            items: [
-              { label: "Sharing 1 Bulan", price: 15000 },
-              { label: "Sharing 2 Bulan", price: 20000 },
-              { label: "Sharing 3 Bulan", price: 28000 },
-              { label: "Private 1 Bulan", price: 35000 }
-            ]
-          }
-        ]
-      },
-      {
-        id: "wps-office",
-        name: "WPS Office Pro",
-        category: "EDUCATION",
-        featured: false,
-        icon: "📄",
-        groups: [
-          {
-            title: "Sharing & Private",
-            items: [
-              { label: "Sharing 1 Bulan", price: 20000 },
-              { label: "Sharing 1 Tahun", price: 30000 },
-              { label: "Private 1 Bulan", price: 40000 }
-            ]
-          }
-        ]
-      },
-      {
-        id: "deepl-pro",
-        name: "DeepL Pro",
-        category: "EDUCATION",
-        featured: false,
-        icon: "🌐",
-        groups: [
-          {
-            title: "Sharing & Sharing 3U",
-            items: [
-              { label: "Sharing 1 Hari", price: 7000 },
-              { label: "Sharing 3 Hari", price: 10000 },
-              { label: "Sharing 7 Hari", price: 15000 },
-              { label: "Sharing 14 Hari", price: 25000 },
-              { label: "Sharing 3U 1 Bulan", price: 30000 },
-              { label: "Sharing 3U 2 Bulan", price: 50000 },
-              { label: "Sharing 3U 3 Bulan", price: 65000 }
-            ]
-          },
-          {
-            title: "Private",
-            items: [
-              { label: "Private 1 Hari", price: 11000 },
-              { label: "Private 3 Hari", price: 15000 },
-              { label: "Private 7 Hari", price: 25000 },
-              { label: "Private 14 Hari", price: 35000 },
-              { label: "Private 1 Bulan", price: 40000 },
-              { label: "Private 2 Bulan", price: 70000 },
-              { label: "Private 3 Bulan", price: 90000 }
-            ]
-          }
-        ]
-      },
-
-      // -------------------- EDITING APPS (16) --------------------
-      {
-        id: "capcut-pro",
-        name: "CapCut Pro",
-        category: "EDITING",
-        featured: true,
-        icon: "✂️",
-        groups: [
-          {
-            title: "Sharing 3U & 2U",
-            items: [
-              { label: "Sharing 3U 1 Hari", price: 8000 },
-              { label: "Sharing 3U 3 Hari", price: 12000 },
-              { label: "Sharing 3U 7 Hari", price: 17000 },
-              { label: "Sharing 3U 1 Bulan", price: 35000 },
-              { label: "Sharing 2U 1 Hari", price: 9000 },
-              { label: "Sharing 2U 3 Hari", price: 15000 },
-              { label: "Sharing 2U 7 Hari", price: 20000 },
-              { label: "Sharing 2U 1 Bulan", price: 45000 }
-            ]
-          },
-          {
-            title: "Private",
-            items: [
-              { label: "Private 1 Hari", price: 10000 },
-              { label: "Private 3 Hari", price: 18000 },
-              { label: "Private 7 Hari", price: 25000 },
-              { label: "Private 1 Bulan", price: 25000, priceText: "+20k - 25k dari FH" }
-            ]
-          }
-        ]
-      },
-      {
-        id: "canva",
-        name: "Canva Pro / Edu",
-        category: "EDITING",
-        featured: true,
-        icon: "🎨",
-        note: "Upgrade ke Designer: +2k dari harga template member",
-        groups: [
-          {
-            title: "Canva Member",
-            items: [
-              { label: "1 Hari", price: 3000 },
-              { label: "3 Hari", price: 5000 },
-              { label: "7 Hari", price: 7000 },
-              { label: "1 Bulan", price: 12000 },
-              { label: "2 Bulan", price: 14000 },
-              { label: "3 Bulan", price: 17000 },
-              { label: "4 Bulan", price: 20000 },
-              { label: "5 Bulan", price: 24000 },
-              { label: "6 Bulan", price: 27000 },
-              { label: "1 Tahun (Garansi 6 Bulan)", price: 32000 },
-              { label: "1 Tahun (Full Garansi)", price: 37000 }
-            ]
-          },
-          {
-            title: "Canva Education",
-            items: [
-              { label: "Lifetime (Garansi 6 Bulan)", price: 34000 },
-              { label: "Lifetime (Garansi 12 Bulan)", price: 40000 }
-            ]
-          }
-        ]
-      },
-      {
-        id: "dazzcam-ios",
-        name: "DazzCam iOS",
-        category: "EDITING",
-        featured: false,
-        icon: "📷",
-        groups: [
-          {
-            title: "Lifetime iOS",
-            items: [
-              { label: "Lifetime (Garansi 6 Bulan)", price: 30000 },
-              { label: "Lifetime (Garansi 1 Tahun)", price: 45000 }
-            ]
-          }
-        ]
-      },
-      {
-        id: "camscanner",
-        name: "CamScanner Pro",
-        category: "EDITING",
-        featured: false,
-        icon: "🖨️",
-        groups: [
-          {
-            title: "Sharing & Private",
-            items: [
-              { label: "Sharing 1 Bulan", price: 20000 },
-              { label: "Sharing 6 Bulan", price: 35000 },
-              { label: "Sharing 1 Tahun", price: 40000 },
-              { label: "Private 1 Bulan", price: 30000 }
-            ]
-          }
-        ]
-      },
-      {
-        id: "alight-motion",
-        name: "Alight Motion Pro",
-        category: "EDITING",
-        featured: false,
-        icon: "💫",
-        groups: [
-          {
-            title: "Sharing & Private",
-            items: [
-              { label: "Sharing 1 Bulan", price: 15000 },
-              { label: "Sharing 1 Tahun", price: 30000 },
-              { label: "Private 1 Bulan", price: 35000 },
-              { label: "Private 1 Tahun", price: 50000 }
-            ]
-          }
-        ]
-      },
-      {
-        id: "beautyplus",
-        name: "BeautyPlus",
-        category: "EDITING",
-        featured: false,
-        icon: "💄",
-        groups: [
-          {
-            title: "iOS & Android Lifetime",
-            items: [
-              { label: "iOS Lifetime (Garansi 6 Bulan)", price: 33000 },
-              { label: "Android Lifetime (Garansi 6 Bulan)", price: 33000 },
-              { label: "Android Lifetime (Garansi 1 Tahun)", price: 40000 }
-            ]
-          }
-        ]
-      },
-      {
-        id: "picsart",
-        name: "Picsart Gold",
-        category: "EDITING",
-        featured: false,
-        icon: "🖼️",
-        groups: [
-          {
-            title: "Sharing & Private",
-            items: [
-              { label: "Sharing 1 Bulan", price: 15000 },
-              { label: "Private 1 Bulan", price: 25000 }
-            ]
-          }
-        ]
-      },
-      {
-        id: "ibis-paint",
-        name: "ibisPaint X",
-        category: "EDITING",
-        featured: false,
-        icon: "🖌️",
-        groups: [
-          {
-            title: "Sharing",
-            items: [
-              { label: "6 Bulan", price: 30000 },
-              { label: "1 Tahun", price: 40000 }
-            ]
-          }
-        ]
-      },
-      {
-        id: "inshot",
-        name: "InShot Pro",
-        category: "EDITING",
-        featured: false,
-        icon: "🎞️",
-        groups: [
-          {
-            title: "Sharing",
-            items: [
-              { label: "Lifetime (Garansi 1 Tahun)", price: 40000 }
-            ]
-          }
-        ]
-      },
-      {
-        id: "lightroom",
-        name: "Adobe Lightroom",
-        category: "EDITING",
-        featured: false,
-        icon: "🌅",
-        groups: [
-          {
-            title: "Sharing",
-            items: [
-              { label: "1 Tahun", price: 40000 }
-            ]
-          }
-        ]
-      },
-      {
-        id: "meitu",
-        name: "Meitu VIP",
-        category: "EDITING",
-        featured: false,
-        icon: "🌷",
-        groups: [
-          {
-            title: "Sharing & Private",
-            items: [
-              { label: "Sharing VIP 7 Hari", price: 15000 },
-              { label: "Sharing VIP+ 7 Hari", price: 25000 },
-              { label: "Sharing VIP/VIP+ 1 Bulan", price: 15000, priceText: "+10k - 15k dari FH" },
-              { label: "Private VIP 7 Hari", price: 25000 },
-              { label: "Private VIP+ 7 Hari", price: 35000 },
-              { label: "Private VIP/VIP+ 1 Bulan", price: 15000, priceText: "+10k - 15k dari FH" }
-            ]
-          }
-        ]
-      },
-      {
-        id: "oldroll",
-        name: "OldRoll",
-        category: "EDITING",
-        featured: false,
-        icon: "📸",
-        groups: [
-          {
-            title: "Lifetime",
-            items: [
-              { label: "Lifetime (Garansi 6 Bulan)", price: 35000 },
-              { label: "Lifetime (Garansi 1 Tahun)", price: 45000 }
-            ]
-          }
-        ]
-      },
-      {
-        id: "procreate",
-        name: "Procreate iOS",
-        category: "EDITING",
-        featured: false,
-        icon: "✏️",
-        groups: [
-          {
-            title: "Lifetime",
-            items: [
-              { label: "Lifetime (Garansi 6 Bulan)", price: 35000 },
-              { label: "Lifetime (Garansi 1 Tahun)", price: 40000 }
-            ]
-          }
-        ]
-      },
-      {
-        id: "remini",
-        name: "Remini Pro",
-        category: "EDITING",
-        featured: false,
-        icon: "🪄",
-        groups: [
-          {
-            title: "Sharing & Private",
-            items: [
-              { label: "Sharing 1 Bulan", price: 20000 },
-              { label: "Sharing 1 Tahun", price: 40000 },
-              { label: "Private 7 Hari", price: 14000 },
-              { label: "Private 1 Bulan", price: 35000 }
-            ]
-          }
-        ]
-      },
-      {
-        id: "vsco",
-        name: "VSCO",
-        category: "EDITING",
-        featured: false,
-        icon: "🎞️",
-        groups: [
-          {
-            title: "Sharing Plus & Pro",
-            items: [
-              { label: "Sharing Plus 6 Bulan", price: 25000 },
-              { label: "Sharing Plus 1 Tahun", price: 35000 },
-              { label: "Sharing Pro 1 Tahun", price: 45000 }
-            ]
-          }
-        ]
-      },
-      {
-        id: "wink",
-        name: "Wink VIP",
-        category: "EDITING",
-        featured: false,
-        icon: "😉",
-        groups: [
-          {
-            title: "Sharing & Private",
-            items: [
-              { label: "Sharing 7 Hari", price: 20000 },
-              { label: "Sharing 1 Bulan", price: 38000 },
-              { label: "Private 7 Hari", price: 25000 },
-              { label: "Private 1 Bulan", price: 60000 }
-            ]
-          }
-        ]
-      },
-
-      // -------------------- MUSIC APPS (2) --------------------
-      {
-        id: "apple-music",
-        name: "Apple Music",
-        category: "MUSIC",
-        featured: false,
-        icon: "🍎",
-        groups: [
-          {
-            title: "Famplan & Individual",
-            items: [
-              { label: "Famplan 1 Bulan", price: 23000 },
-              { label: "Famplan 2 Bulan", price: 30000 },
-              { label: "Famplan 3 Bulan", price: 38000 },
-              { label: "Famplan 4 Bulan", price: 43000 },
-              { label: "Individual Plan 1 Bulan", price: 30000 }
-            ]
-          }
-        ]
-      },
-      {
-        id: "spotify",
-        name: "Spotify Premium",
-        category: "MUSIC",
-        featured: true,
-        icon: "🎧",
-        groups: [
-          {
-            title: "Harian & Famplan",
-            items: [
-              { label: "Harian 1 Hari", price: 6000 },
-              { label: "Harian 3 Hari", price: 10000 },
-              { label: "Harian 7 Hari", price: 18000 },
-              { label: "Famplan 1 Bulan", price: 25000 },
-              { label: "Famplan 2 Bulan", price: 50000 },
-              { label: "Famplan 3 Bulan", price: 70000 }
-            ]
-          },
-          {
-            title: "Indplan Replace & No Replace",
-            items: [
-              { label: "Indplan Replace 1 Bulan", price: 35000 },
-              { label: "Indplan Replace 2 Bulan", price: 55000 },
-              { label: "Indplan Replace 3 Bulan", price: 75000 },
-              { label: "Indplan No Replace 1 Bulan", price: 45000 },
-              { label: "Indplan No Replace 2 Bulan", price: 58000 },
-              { label: "Indplan No Replace 3 Bulan", price: 160000 }
-            ]
-          },
-          {
-            title: "Student & Legal PPJ",
-            items: [
-              { label: "Student 1 Bulan", price: 35000 },
-              { label: "Student 2 Bulan", price: 70000 },
-              { label: "Student Legal PPJ 1 Bulan", price: 35000 },
-              { label: "Indplan Legal PPJ 1 Bulan", price: 45000 }
-            ]
-          }
-        ]
-      },
-
-      // -------------------- OTHER APPS (9) --------------------
-      {
-        id: "kilonotes",
-        name: "Kilonotes",
-        category: "OTHER",
-        featured: false,
-        icon: "📝",
-        groups: [
-          {
-            title: "Lifetime",
-            items: [
-              { label: "Lifetime (Garansi 6 Bulan)", price: 35000 }
-            ]
-          }
-        ]
-      },
-      {
-        id: "wattpad",
-        name: "Wattpad Premium",
-        category: "OTHER",
-        featured: false,
-        icon: "📖",
-        groups: [
-          {
-            title: "Sharing & Private",
-            items: [
-              { label: "Sharing 1 Bulan", price: 15000 },
-              { label: "Sharing 1 Tahun (Garansi 6 Bulan)", price: 35000 },
-              { label: "Private 1 Bulan", price: 40000 }
-            ]
-          }
-        ]
-      },
-      {
-        id: "getcontact",
-        name: "Getcontact Premium",
-        category: "OTHER",
-        featured: false,
-        icon: "📞",
-        groups: [
-          {
-            title: "Paket",
-            items: [
-              { label: "1 Bulan", price: 15000 }
-            ]
-          }
-        ]
-      },
-      {
-        id: "hma-vpn",
-        name: "HMA VPN",
-        category: "OTHER",
-        featured: false,
-        icon: "🐴",
-        groups: [
-          {
-            title: "Sharing & Private",
-            items: [
-              { label: "Sharing 1 Bulan", price: 20000 },
-              { label: "Private 1 Bulan", price: 35000 }
-            ]
-          }
-        ]
-      },
-      {
-        id: "express-vpn",
-        name: "ExpressVPN",
-        category: "OTHER",
-        featured: false,
-        icon: "🛡️",
-        groups: [
-          {
-            title: "Sharing & Private",
-            items: [
-              { label: "Sharing 1 Bulan", price: 25000 },
-              { label: "Private 1 Bulan", price: 40000 }
-            ]
-          }
-        ]
-      },
-      {
-        id: "surfshark-vpn",
-        name: "Surfshark VPN",
-        category: "OTHER",
-        featured: false,
-        icon: "🦈",
-        groups: [
-          {
-            title: "Sharing",
-            items: [
-              { label: "1 Bulan", price: 20000 }
-            ]
-          }
-        ]
-      },
-      {
-        id: "windscribe-vpn",
-        name: "Windscribe VPN",
-        category: "OTHER",
-        featured: false,
-        icon: "🍃",
-        groups: [
-          {
-            title: "Sharing",
-            items: [
-              { label: "1 Bulan", price: 20000 }
-            ]
-          }
-        ]
-      },
-      {
-        id: "ilovepdf",
-        name: "iLovePDF Pro",
-        category: "OTHER",
-        featured: false,
-        icon: "📑",
-        groups: [
-          {
-            title: "Sharing & Private",
-            items: [
-              { label: "Sharing 1 Bulan", price: 15000 },
-              { label: "Sharing 1 Tahun", price: 35000 },
-              { label: "Private 1 Bulan", price: 35000 }
-            ]
-          }
-        ]
-      },
-      {
-        id: "zoom",
-        name: "Zoom Meeting Pro",
-        category: "OTHER",
-        featured: true,
-        icon: "💻",
-        groups: [
-          {
-            title: "100 Peserta",
-            items: [
-              { label: "1 Jam", price: 7000 },
-              { label: "1 Hari", price: 15000 },
-              { label: "7 Hari", price: 45000 },
-              { label: "14 Hari", price: 55000 },
-              { label: "1 Bulan", price: 75000 }
-            ]
-          },
-          {
-            title: "300 Peserta",
-            items: [
-              { label: "1 Jam", price: 15000 },
-              { label: "1 Hari", price: 35000 },
-              { label: "7 Hari", price: 100000 },
-              { label: "1 Bulan", price: 185000 }
-            ]
-          },
-          {
-            title: "500 & 1000 Peserta",
-            items: [
-              { label: "500 Peserta — 1 Jam", price: 25000 },
-              { label: "500 Peserta — 1 Hari", price: 65000 },
-              { label: "500 Peserta — 7 Hari", price: 250000 },
-              { label: "500 Peserta — 1 Bulan", price: 350000 },
-              { label: "1000 Peserta — 1 Jam", price: 45000 },
-              { label: "1000 Peserta — 1 Hari", price: 115000 },
-              { label: "1000 Peserta — 7 Hari", price: 335000 },
-              { label: "1000 Peserta — 1 Bulan", price: 500000 }
-            ]
-          }
-        ]
-      }
-    ];
-
-    // =========================================================================
-    // 5. LOGIKA APLIKASI (TIDAK PERLU DIUBAH KECUALI INGIN CUSTOM TAMPILAN)
-    // =========================================================================
-    let activeCategory = "ALL";
-    let cart = [];
-
-    function formatRupiah(num) {
-      return "Rp " + num.toLocaleString("id-ID");
-    }
-
-    function getLowestPrice(app) {
-      let min = Infinity;
-      let minText = null;
-      app.groups.forEach(g => {
-        g.items.forEach(item => {
-          if (item.price < min) {
-            min = item.price;
-            minText = item.priceText || formatRupiah(item.price);
-          }
-        });
-      });
-      return minText || formatRupiah(min);
-    }
-
-    function countPackages(app) {
-      return app.groups.reduce((sum, g) => sum + g.items.length, 0);
-    }
-
-    function switchTab(tabName) {
-      ["beranda", "catalog", "rnk", "snk"].forEach(t => {
-        document.getElementById("view-" + t).classList.add("hidden");
-        document.getElementById("tab-" + t).classList.remove("active");
-      });
-      document.getElementById("view-" + tabName).classList.remove("hidden");
-      document.getElementById("tab-" + tabName).classList.add("active");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function setCategory(cat) {
-      activeCategory = cat;
-      document.querySelectorAll(".cat-pill").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.cat === cat);
-      });
-      renderCatalog();
-    }
-
-    function createAppCard(app) {
-      const catBadgeColor = {
-        STREAMING: "bg-pink-100 text-pink-700 border-pink-200",
-        EDUCATION: "bg-lime-100 text-lime-800 border-lime-200",
-        EDITING: "bg-yellow-100 text-amber-800 border-yellow-300",
-        MUSIC: "bg-purple-100 text-purple-700 border-purple-200",
-        OTHER: "bg-sky-100 text-sky-700 border-sky-200"
-      }[app.category] || "bg-pink-100 text-pink-700";
-
-      return `
-        <div class="kawaii-card p-4 flex flex-col justify-between bg-white">
-          <div>
-            <div class="flex items-start justify-between gap-2">
-              <div class="flex items-center gap-3">
-                <div class="w-11 h-11 rounded-2xl bg-yellow-50 border-2 border-pink-200 flex items-center justify-center text-2xl shrink-0">
-                  ${app.icon}
-                </div>
-                <div>
-                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${catBadgeColor}">
-                    ${app.category}
-                  </span>
-                  <h3 class="font-display font-bold text-lg text-stone-800 mt-0.5 leading-snug">${app.name}</h3>
-                </div>
-              </div>
-            </div>
-            <div class="mt-3 pt-3 border-t border-dashed border-pink-200 flex items-center justify-between text-xs">
-              <span class="text-stone-500 font-semibold">Mulai dari</span>
-              <span class="font-display font-bold text-base text-pink-600">${getLowestPrice(app)}</span>
-            </div>
-          </div>
-          <button onclick="openProductModal('${app.id}')" class="mt-3 w-full kawaii-btn-pink py-2 rounded-xl font-bold text-xs">
-            ✨ Pilih Paket (${countPackages(app)} opsi)
-          </button>
-        </div>
-      `;
-    }
-
-    function renderFeatured() {
-      const featuredApps = CATALOG_APP_PREMIUM.filter(a => a.featured);
-      document.getElementById("featured-grid").innerHTML = featuredApps.map(createAppCard).join("");
-    }
-
-    function renderCatalog() {
-      const query = (document.getElementById("search-input")?.value || "").toLowerCase().trim();
-      const filtered = CATALOG_APP_PREMIUM.filter(app => {
-        const matchCat = activeCategory === "ALL" || app.category === activeCategory;
-        const matchQuery =
-          app.name.toLowerCase().includes(query) ||
-          app.groups.some(g =>
-            g.title.toLowerCase().includes(query) ||
-            g.items.some(i => i.label.toLowerCase().includes(query))
-          );
-        return matchCat && matchQuery;
-      });
-
-      document.getElementById("total-app-count").textContent = CATALOG_APP_PREMIUM.length;
-      const grid = document.getElementById("catalog-grid");
-
-      if (filtered.length === 0) {
-        grid.innerHTML = `
-          <div class="col-span-full kawaii-card p-8 text-center">
-            <div class="text-4xl mb-2">🥺</div>
-            <p class="font-display font-bold text-pink-600">Aplikasi tidak ditemukan</p>
-            <p class="text-xs text-stone-500 mt-1">Coba kata kunci lain atau pilih kategori "Semua".</p>
-          </div>
-        `;
-        return;
-      }
-
-      grid.innerHTML = filtered.map(createAppCard).join("");
-    }
-
-    function renderInfoCards(dataList, containerId) {
-      const themeMap = {
-        pink: "border-pink-300 bg-pink-50/70",
-        lemon: "border-amber-300 bg-yellow-50/80",
-        matcha: "border-lime-300 bg-lime-50/70"
-      };
-      document.getElementById(containerId).innerHTML = dataList.map(card => `
-        <div class="kawaii-card p-5 ${themeMap[card.theme] || 'bg-white'}">
-          <div class="flex items-center gap-2.5 mb-3">
-            <span class="text-2xl bg-white w-10 h-10 rounded-xl flex items-center justify-center border border-pink-200 shadow-xs">${card.icon}</span>
-            <h3 class="font-display font-bold text-lg text-stone-800">${card.title}</h3>
-          </div>
-          <ul class="space-y-2 text-xs sm:text-sm text-stone-700">
-            ${card.points.map(p => `<li class="flex items-start gap-2"><span class="text-pink-500 font-bold">✿</span><span>${p}</span></li>`).join("")}
-          </ul>
-        </div>
-      `).join("");
-    }
-
-    function openProductModal(appId) {
-      const app = CATALOG_APP_PREMIUM.find(a => a.id === appId);
-      if (!app) return;
-
-      document.getElementById("modal-icon").textContent = app.icon;
-      document.getElementById("modal-category").textContent = app.category;
-      document.getElementById("modal-title").textContent = app.name;
-
-      let html = "";
-      if (app.note) {
-        html += `
-          <div class="p-3 rounded-2xl bg-yellow-50 border-2 border-amber-200 text-xs font-semibold text-amber-800">
-            💡 <b>Catatan:</b> ${app.note}
-          </div>
-        `;
-      }
-
-      app.groups.forEach((group, gIdx) => {
-        html += `
-          <div class="space-y-2">
-            <h4 class="font-display font-bold text-sm text-lime-800 bg-lime-100/80 px-3 py-1.5 rounded-xl border border-lime-200">
-              🌿 ${group.title}
-            </h4>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              ${group.items.map((item, iIdx) => `
-                <div class="p-3 rounded-2xl border-2 border-pink-100 bg-pink-50/40 hover:border-pink-300 flex items-center justify-between gap-2">
-                  <div>
-                    <p class="text-xs font-bold text-stone-800">${item.label}</p>
-                    <p class="font-display font-bold text-sm text-pink-600">${item.priceText || formatRupiah(item.price)}</p>
-                  </div>
-                  <button
-                    onclick="addToCart('${app.id}', ${gIdx}, ${iIdx})"
-                    class="kawaii-btn-matcha px-3 py-1.5 rounded-xl text-[11px] font-bold shrink-0"
-                  >
-                    + Keranjang
-                  </button>
-                </div>
-              `).join("")}
-            </div>
-          </div>
-        `;
-      });
-
-      document.getElementById("modal-body").innerHTML = html;
-      document.getElementById("product-modal").classList.remove("hidden");
-    }
-
-    function closeProductModal() {
-      document.getElementById("product-modal").classList.add("hidden");
-    }
-
-    function addToCart(appId, groupIdx, itemIdx) {
-      const app = CATALOG_APP_PREMIUM.find(a => a.id === appId);
-      const group = app.groups[groupIdx];
-      const item = group.items[itemIdx];
-      const key = `${appId}-${groupIdx}-${itemIdx}`;
-
-      const existing = cart.find(c => c.key === key);
-      if (existing) {
-        existing.qty += 1;
-      } else {
-        cart.push({
-          key,
-          appName: app.name,
-          groupTitle: group.title,
-          label: item.label,
-          price: item.price,
-          priceText: item.priceText || null,
-          qty: 1
-        });
-      }
-
-      updateCartUI();
-      showToast(`✨ ${app.name} (${item.label}) masuk keranjang!`);
-    }
-
-    function changeQty(key, delta) {
-      const idx = cart.findIndex(c => c.key === key);
-      if (idx === -1) return;
-      cart[idx].qty += delta;
-      if (cart[idx].qty <= 0) {
-        cart.splice(idx, 1);
-      }
-      updateCartUI();
-    }
-
-    function toggleCart(show) {
-      document.getElementById("cart-drawer").classList.toggle("hidden", !show);
-      if (show) updateCartUI();
-    }
-
-    function updateCartUI() {
-      const totalQty = cart.reduce((sum, c) => sum + c.qty, 0);
-      const totalPrice = cart.reduce((sum, c) => sum + c.price * c.qty, 0);
-
-      document.getElementById("cart-badge").textContent = totalQty;
-      document.getElementById("cart-total").textContent = formatRupiah(totalPrice);
-
-      const container = document.getElementById("cart-items");
-      if (cart.length === 0) {
-        container.innerHTML = `
-          <div class="p-6 text-center bg-white rounded-2xl border-2 border-dashed border-pink-200">
-            <p class="text-2xl mb-1">🧸</p>
-            <p class="text-xs font-bold text-stone-500">Keranjang masih kosong nih cutie!</p>
-          </div>
-        `;
-      } else {
-        container.innerHTML = cart.map(item => `
-          <div class="p-3 bg-white rounded-2xl border-2 border-pink-200 flex items-center justify-between gap-2">
-            <div>
-              <p class="font-display font-bold text-xs text-pink-600">${item.appName}</p>
-              <p class="text-[11px] font-semibold text-stone-600">${item.groupTitle} • ${item.label}</p>
-              <p class="text-xs font-bold text-lime-700 mt-0.5">${item.priceText || formatRupiah(item.price * item.qty)}</p>
-            </div>
-            <div class="flex items-center gap-1.5">
-              <button onclick="changeQty('${item.key}', -1)" class="w-6 h-6 rounded-lg bg-pink-100 text-pink-700 font-bold text-xs">-</button>
-              <span class="text-xs font-bold w-5 text-center">${item.qty}</span>
-              <button onclick="changeQty('${item.key}', 1)" class="w-6 h-6 rounded-lg bg-lime-100 text-lime-800 font-bold text-xs">+</button>
-            </div>
-          </div>
-        `).join("");
-      }
-
-      updateOrderPreview();
-    }
-
-    function generateOrderMessage() {
-      const name = document.getElementById("buyer-name").value.trim() || "-";
-      const contact = document.getElementById("buyer-contact").value.trim() || "-";
-      const payment = document.getElementById("payment-method").value;
-      const note = document.getElementById("buyer-note").value.trim() || "-";
-      const totalPrice = cart.reduce((sum, c) => sum + c.price * c.qty, 0);
-
-      const itemsList = cart.length > 0
-        ? cart.map((c, idx) => `${idx + 1}. ${c.appName} — ${c.groupTitle} (${c.label}) x${c.qty} = ${c.priceText || formatRupiah(c.price * c.qty)}`).join("\n")
-        : "(Belum ada aplikasi dipilih)";
-
-      return `🍋 *FORMAT ORDER — ${STORE_CONFIG.storeName.toUpperCase()}* 🎀
-────────────────────
-👤 *Nama:* ${name}
-📧 *Email / No. HP:* ${contact}
-💳 *Payment:* ${payment}
-📝 *Catatan:* ${note}
-
-🛍️ *Daftar Pesanan:*
-${itemsList}
-
-💰 *Estimasi Total:* ${formatRupiah(totalPrice)}
-────────────────────
-Saya sudah membaca RNK & SNK Velly Mart. Mohon diproses ya kak! ✨`;
-    }
-
-    function updateOrderPreview() {
-      document.getElementById("order-preview").textContent = generateOrderMessage();
-    }
-
-    function copyOrderText() {
-      const text = generateOrderMessage();
-      navigator.clipboard.writeText(text).then(() => {
-        showToast("📋 Format order berhasil disalin!");
-      });
-    }
-
-    function checkoutWhatsApp() {
-      if (cart.length === 0) {
-        showToast("🥺 Pilih aplikasi dulu sebelum order ya!");
-        return;
-      }
-      const msg = encodeURIComponent(generateOrderMessage());
-      window.open(`https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${msg}`, "_blank");
-    }
-
-    function checkoutTelegram() {
-      if (cart.length === 0) {
-        showToast("🥺 Pilih aplikasi dulu sebelum order ya!");
-        return;
-      }
-      const msg = encodeURIComponent(generateOrderMessage());
-      window.open(`https://t.me/${STORE_CONFIG.telegramUsername}?text=${msg}`, "_blank");
-    }
-
-    function showToast(message) {
-      const toast = document.getElementById("toast");
-      toast.textContent = message;
-      toast.classList.remove("hidden");
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => {
-        toast.classList.add("hidden");
-      }, 2400);
-    }
-
-    // Inisialisasi Halaman
-    renderFeatured();
-    renderCatalog();
-    renderInfoCards(DATA_RNK, "rnk-container");
-    renderInfoCards(DATA_SNK, "snk-container");
-    updateCartUI();
-  </script>
+<body>
+<div class="motif"></div>
+<header class="nav"><b>🍋</b><nav><a href="#pricelist">Pricelist</a><a href="#payment">Payment</a><a href="#testimoni">Testimoni</a><a href="#snk">SNK</a></nav></header>
+<main>
+<img class="banner" src="images/banner.webp" alt="Banner Velly Mart">
+<div class="prof">
+<img class="ava" src="images/profil.webp" alt="Foto profil Velly">
+<h1>Velly Mart</h1>
+<p class="tag">toko yang baik dan lucu!</p>
+<div class="badges"><span>✨ Trusted</span><span>⚡ Respon cepat</span><span>🎀 Open tiap hari</span></div>
+</div>
+<div class="soc">
+<a href="https://wa.me/6285182657853" target="_blank" rel="noopener"><i>💬</i>WhatsApp</a>
+<a href="https://t.me/hiverly" target="_blank" rel="noopener"><i>✈️</i>Telegram</a>
+<a href="https://x.com/vellydollkith" target="_blank" rel="noopener"><i>🐦</i>Twitter</a>
+<a href="https://www.tiktok.com/@alsayup" target="_blank" rel="noopener"><i>🎵</i>TikTok</a>
+</div>
+<div class="cta"><a class="btn" href="#pricelist">Lihat pricelist</a><a class="btn alt" href="https://t.me/poeofc" target="_blank" rel="noopener">Testimoni</a></div>
+
+<section id="pricelist">
+<div class="h"><i>🍋</i><div><h2>Pricelist</h2><small>Buka aplikasi, lalu tekan + untuk masuk keranjang</small></div></div>
+<div class="note">Harga adalah harga mulai dari. Item bertuliskan Tanya admin harganya menyesuaikan, jadi tanyakan dulu lewat WhatsApp.</div>
+<input type="text" id="srch" placeholder="🔍 Cari aplikasi, contoh: Netflix" aria-label="Cari aplikasi" autocomplete="off">
+<div class="chips" id="tabs" role="tablist"></div>
+<div id="list"></div>
+</section>
+
+<section id="payment">
+<div class="h"><i>💸</i><div><h2>Payment</h2><small>Cara order dan pembayaran</small></div></div>
+<div class="steps">
+<div><b>1</b>Pilih produk</div><div><b>2</b>Cek keranjang</div><div><b>3</b>Baca SNK</div>
+<div><b>4</b>Isi nama, checkout</div><div><b>5</b>Bayar via QRIS</div><div><b>6</b>Konfirmasi ke WA</div>
+</div>
+<div class="card"><b>Scan QRIS</b>
+<p class="muted">QRIS dikirim admin lewat WhatsApp setelah pesananmu masuk. Cek lagi detail pesananmu sebelum membayar ya.</p>
+<button class="btn" type="button" data-open>Buka keranjang 🛒</button></div>
+<details style="margin-top:12px" open><summary><span class="lt">!</span><b>Rules Payment</b></summary>
+<ol class="list"><li>Dilarang keras mengirim bukti transfer palsu.</li><li>Segera konfirmasi setelah transfer.</li></ol></details>
+</section>
+
+<section id="testimoni">
+<div class="h"><i>🎀</i><div><h2>Testimonial &amp; Result</h2><small>Bukti dan hasil pesanan pembeli</small></div></div>
+<div class="card"><p style="margin-top:0">Lihat testimoni dan hasil pesanan pembeli Velly Mart langsung di channel Telegram.</p>
+<a class="btn alt" href="https://t.me/poeofc" target="_blank" rel="noopener">Buka channel testimoni</a></div>
+</section>
+
+<section id="snk">
+<div class="h"><i>📜</i><div><h2>SNK &amp; Garansi</h2><small>Wajib dibaca sebelum order</small></div></div>
+<details open><summary><span class="lt">S</span><b>Syarat &amp; Ketentuan</b></summary>
+<ol class="list"><li>Baca detail produk (durasi, tipe, jumlah user) sebelum checkout.</li><li>Pesanan diproses setelah pembayaran dikonfirmasi admin.</li><li>Pakai akun sesuai tipe yang dibeli. Jangan ubah email atau password kecuali diminta admin.</li><li>Produk sharing dipakai bersama, jadi jangan membagikan akun ke orang lain.</li><li>Harga bisa berubah sewaktu-waktu.</li><li>Dengan memesan, kamu dianggap setuju dengan SNK ini.</li></ol></details>
+<details><summary><span class="lt">G</span><b>Rules &amp; Garansi</b></summary>
+<ol class="list"><li>Garansi berlaku selama durasi yang dibeli.</li><li>Kirim screenshot kendala beserta detail pesananmu ke WhatsApp admin.</li><li>Garansi tidak berlaku bila akun diubah atau dipakai tidak sesuai ketentuan.</li><li>Kendala dibalas secepatnya pada jam aktif admin.</li></ol></details>
+</section>
+
+<footer><p>thank you for your purchase ♡</p><p><a href="https://t.me/hiverly" target="_blank" rel="noopener">Telegram</a><a href="https://x.com/vellydollkith" target="_blank" rel="noopener">Twitter</a><a href="https://www.tiktok.com/@alsayup" target="_blank" rel="noopener">TikTok</a></p><p class="muted">© Velly Mart</p></footer>
+</main>
+
+<button class="bar" id="bar" type="button" data-open hidden><span id="bn">🛒 0 item</span><span id="bt">Rp0 · Lihat keranjang</span></button>
+<div class="sheet" id="sheet" hidden><div class="ov" data-close></div>
+<div class="pan" role="dialog" aria-label="Keranjang"><div class="hd"><b>Keranjang kamu 🛒</b><button class="x" type="button" data-close aria-label="Tutup">✕</button></div>
+<div id="lines"></div>
+<div class="tot"><span>Total</span><b id="total">Rp0</b></div>
+<input type="text" id="nm" placeholder="Nama / username kamu" autocomplete="name">
+<a class="btn" id="co" href="#payment" target="_blank" rel="noopener">Checkout via WhatsApp</a>
+<button class="btn alt" id="clr" type="button">Kosongkan keranjang</button></div></div>
+<div id="toast" role="status"></div>
+
+<script>
+var DATA = `
+@s Streaming
+*Netflix
+1P1U|1 hari:6,3 hari:12,7 hari:18,14 hari:30,1 bulan:45,2 bulan:85,3 bulan:125
+1P2U|1 hari:5,3 hari:8,7 hari:15,14 hari:25,1 bulan:30,2 bulan:55,3 bulan:85
+Sempriv|1 bulan:55
+Anti Limit|1 bulan:60
+Singlescreen|1 bulan:65
+Private|1 bulan (RVISA):180,1 bulan (Legal):200
+*Amazon Prime
+Sharing|1 hari:4,3 hari:8,7 hari:12,1 bulan (4U-5U):15,1 bulan (3U):20,1 bulan (2U):25
+Private|1 bulan:35
+*YouTube
+Famplan|1 bulan:12,2 bulan:20
+Indplan|1 bulan:20,3 bulan (Renew):45,3 bulan (No Renew):60
+Mixplan|3 bulan:45,4 bulan:55
+*Vidio
+Sharing 2U All Devices|1 hari:10,3 hari:15,7 hari:20,1 bulan:35
+Private All Devices|1 hari:12,3 hari:18,7 hari:25,1 bulan:55
+Sharing 2U Mobile|1 hari:7,3 hari:12,7 hari:18,1 bulan:30
+Private Mobile|1 hari:10,3 hari:15,7 hari:20,1 bulan:40
+Sharing 2U TV Only|1 hari:5,3 hari:10,7 hari:15,1 bulan:25
+Private TV Only|1 hari:8,3 hari:12,7 hari:20,1 bulan:35
+Platinum Extra Private|1 bulan all devices:70,1 bulan mobile:50
+Ultimate Sharing|1 bulan all devices:87,1 bulan mobile:55
+Ultimate Private|1 bulan all devices (165k-175k):165,1 bulan mobile:95
+*Disney+
+Premium 6U|1 hari:5,3 hari:12,5 hari:15,7 hari:20,1 bulan:35
+Premium 5U|1 bulan:40
+Premium 4U|1 bulan:46
+Premium 3U|1 hari:10,3 hari:15,5 hari:20,7 hari:25,1 bulan:60
+Basic 3U|1 hari:4,3 hari:9,5 hari:13,7 hari:16,1 bulan:35
+Basic 2U|1 bulan:45
+Private|1 bulan (Premium):160,1 bulan (Basic):90
+*HBO
+Standar Sharing|1 hari:5,3 hari:8,7 hari:15,1 bulan:25
+Ultimate/Premium Sharing|1 hari (8U):7,3 hari (8U):12,7 hari (8U):20,1 bulan:35
+Ultimate/Premium Anlim|1 hari:8,3 hari:18,7 hari:25,1 bulan (sharing):45
+Private|1 bulan (Standar):75,1 bulan (Ultimate/Premium):125
+*Viu
+Private Anlim|1 hari:3,3 hari:6,7 hari:10,1 bulan:15,2 bulan:20,3 bulan:25,6 bulan:40,1 tahun:50
+Private Biasa|1 hari:2,3 hari:4,7 hari:8,1 bulan:10,2 bulan:15,3 bulan:20,6 bulan:30,1 tahun:40
+*Youku
+Sharing|1 hari:4,3 hari:7,7 hari:10,1 bulan:15,3 bulan:25,1 tahun:45
+Private|1 bulan:45,3 bulan:85,1 tahun:245
+*Loklok
+Basic Sharing|1 hari (3U):5,3 hari (3U):8,5 hari (3U):11,7 hari (3U):15,1 bulan (3U):27,1 bulan (4U):25
+Standard Sharing|1 hari:8,3 hari:12,7 hari:17,14 hari:26,1 bulan:30
+Basic Private|1 hari:7,3 hari:15,7 hari:20,11 hari:25,1 bulan:60
+Standard Private|1 bulan (80k-85k):80
+*WeTV
+Sharing|1 hari (6U):5,3 hari (6U):7,7 hari (6U):10,1 bulan (8U):14,1 bulan (5U-6U):15,1 bulan (3U/Anlim):25,3 bulan (5U-6U):30
+Private|1 bulan:40
+*iQIYI
+Sharing Standard|1 hari (5U):4,3 hari (5U):8,5 hari (5U):10,1 bulan:15,3 bulan:30,1 tahun:40,1 bulan (Anlim):25
+Sharing Premium|1 hari:5,3 hari:10,5 hari:12,7 hari:15,1 bulan:25,3 bulan:40,1 tahun:55,1 bulan (Anlim):30
+Private|1 bulan (Standar):40,1 bulan (Premium):45
+*Crunchyroll
+Sharing|7 hari:12,14 hari:16,1 bulan:20,1 tahun:35
+Private|7 hari:18,14 hari:24
+*Bstation
+Sharing|1 hari:5,3 hari:8,7 hari:11,1 bulan:15,3 bulan:25,1 tahun:45
+Private|1 bulan:40
+*RCTI
+Sharing|1 hari (2U):6,3 hari (2U):12,7 hari (2U):15
+Private|1 hari:8,3 hari:15,7 hari:24,1 bulan:35
+*Vision+
+Sharing PayTV|1 hari (2U):6,3 hari (2U):10,7 hari (2U):15,1 bulan:25
+Private PayTV|1 hari:10,3 hari:15,7 hari:20,1 bulan:50
+Bein Sport|Harga menyesuaikan:?
+Premium Xtream|Harga menyesuaikan:?
+*GagaOOLala
+Sharing|1 hari:5,3 hari:7,7 hari:12,1 bulan:20,3 bulan:30
+*Mango TV
+Sharing|1 bulan:15
+*Melolo
+Sharing|1 hari:8,7 hari:15,1 bulan:20,3 bulan:30,6 bulan:35,1 tahun:40
+Private|7 hari:30,1 bulan:55
+*Dramawave
+Sharing Login App|1 hari:15,7 hari:55
+Private Login Web|7 hari:35,1 bulan:70
+*ReelShort
+Sharing Login App|1 bulan:20,3 bulan:38,6 bulan:58,1 tahun:84
+*DramaBox
+Sharing|7 hari:15,1 bulan:25,3 bulan:60
+*ShortMax
+Sharing Login App|7 hari:20,1 bulan:25,3 bulan:45,6 bulan:60,1 tahun:90
+Sharing Login Web|7 hari:20,1 bulan:35
+Private Login Web|1 bulan:75
+*NetShort
+Sharing Login Web|7 hari:25,1 bulan:40
+*Viki
+Sharing|1 bulan (Plus):20,1 bulan (Standard):18
+Private|7 hari:18,1 bulan (Plus):40,1 bulan (Standard):30
+*Drakor ID
+Sharing|1 bulan:15,3 bulan:35,1 tahun:45
+Private|1 bulan:30,3 bulan:40
+@e Education &amp; AI
+*ChatGPT Go
+Sharing|1 hari:6,3 hari:10,7 hari:15,1 bulan:35,3 bulan:80
+Private|1 bulan:65
+*ChatGPT Plus
+Sharing 8U|1 hari:10,3 hari:15,7 hari:20,1 bulan:40,3 bulan:85
+Sharing 5U|1 hari:15,3 hari:20,7 hari:30,1 bulan:55
+Sharing 3U|1 hari:18,3 hari:25,7 hari:35,1 bulan:65
+Private|1 bulan:170
+*Claude Pro
+Sharing 3U|7 hari:65,1 bulan:170
+Sharing 5U|7 hari:60,1 bulan:150
+Private|7 hari:140,1 bulan:400
+*Grok AI
+Private|7 hari:35,1 bulan:?
+*Gemini AI
+Sharing 5U|1 bulan:25
+Famplan / Invite|1 bulan:25,2 bulan:40,3 bulan:55,6 bulan:95,1 tahun:120
+*Kiro AI
+Private|7 hari:?,14 hari:50,1 bulan:?
+*Perplexity AI
+Sharing 5U|1 hari:8,3 hari:15,7 hari:23,1 bulan:40
+Private|1 bulan:?
+*Blackbox AI
+|Harga menyesuaikan:?
+*Microsoft 365
+Famplan / Invite|1 bulan:15,2 bulan:25,3 bulan:30,6 bulan:55,1 tahun:60
+Head|1 bulan:45
+*Goodnotes iOS
+|1 tahun:30,Lifetime (garansi 6 bln):40,Lifetime (garansi 12 bln):45
+*Duolingo Super
+Famplan / Invite|1 hari:7,3 hari:10,7 hari:15,1 bulan:20,3 bulan:40,6 bulan:70
+Individual Plan|14 hari:18,1 bulan:30,3 bulan:45,6 bulan:60
+Head|1 bulan:45
+*Quillbot
+Sharing 8U|7 hari:15,1 bulan:25
+Sharing 5U|1 hari:5,3 hari:7,7 hari:15,1 bulan:30
+Private|1 bulan:60
+*Grammarly
+Sharing 5U|1 hari:6,3 hari:10,7 hari:25
+Sharing 8U|7 hari:20,1 bulan:25,2 bulan:35,3 bulan:65,1 tahun:75
+Private|1 bulan:55,2 bulan:65,3 bulan:75,6 bulan:100
+Education|2 bulan:35
+*Scribd
+Sharing|1 bulan:15,2 bulan:20,3 bulan:28
+Private|1 bulan:35
+*WPS Office
+Sharing|1 bulan:20,1 tahun:30
+Private|1 bulan:40
+*DeepL Pro
+Sharing|1 hari:7,3 hari:10,7 hari:15,14 hari:25
+Sharing 3U|1 bulan:30,2 bulan:50,3 bulan:65
+Private|1 hari:11,3 hari:15,7 hari:25,14 hari:35,1 bulan:40,2 bulan:70,3 bulan:90
+@d Editing
+*CapCut Pro
+Sharing 3U|1 hari:8,3 hari:12,7 hari:17,1 bulan:35
+Sharing 2U|1 hari:9,3 hari:15,7 hari:20,1 bulan:45
+Private|1 hari:10,3 hari:18,7 hari:25,1 bulan:?
+*Canva
+Member|1 hari:3,3 hari:5,7 hari:7,1 bulan:12,2 bulan:14,3 bulan:17,4 bulan:20,5 bulan:24,6 bulan:27,1 tahun (garansi 6 bln):32,1 tahun (full garansi):37
+Template Designer|Harga Member +2k:?
+Education|Lifetime garansi 6 bln:34,Lifetime garansi 12 bln:40
+*Dazzcam iOS
+Lifetime|Garansi 6 bulan:30,Garansi 1 tahun:45
+*CamScanner
+Sharing|1 bulan:20,6 bulan:35,1 tahun:40
+Private|1 bulan:30
+*Alight Motion
+Sharing|1 bulan:15,1 tahun:30
+Private|1 bulan:35,1 tahun:50
+*Beauty Plus
+iOS|Lifetime garansi 6 bln:33
+Android|Lifetime garansi 6 bln:33,Lifetime garansi 1 tahun:40
+*PicsArt
+Sharing|1 bulan:15
+Private|1 bulan:25
+*Ibis Paint
+Sharing|6 bulan:30,1 tahun:40
+*InShot
+Sharing|Lifetime garansi 1 tahun:40
+*Lightroom
+Sharing|1 tahun:40
+*Meitu
+Sharing|VIP 7 hari:15,VIP+ 7 hari:25,VIP / VIP+ 1 bulan:?
+Private|VIP 7 hari:25,VIP+ 7 hari:35,VIP / VIP+ 1 bulan:?
+*Oldroll
+Lifetime|Garansi 6 bulan:35,Garansi 1 tahun:45
+*Procreate
+Lifetime|Garansi 6 bulan:35,Garansi 1 tahun:40
+*Remini
+Sharing|1 bulan:20,1 tahun:40
+Private|7 hari:14,1 bulan:35
+*VSCO
+Sharing Plus|6 bulan:25,1 tahun:35
+Sharing Pro|1 tahun:45
+*Wink
+Sharing|7 hari:20,1 bulan:38
+Private|7 hari:25,1 bulan:60
+@m Music
+*Apple Music
+Famplan|1 bulan:23,2 bulan:30,3 bulan:38,4 bulan:43
+Individual Plan|1 bulan:30
+*Spotify
+Harian|1 hari:6,3 hari:10,7 hari:18
+Famplan|1 bulan:25,2 bulan:50,3 bulan:70
+Indplan Replace|1 bulan:35,2 bulan:55,3 bulan:75
+Indplan No Replace|1 bulan:45,2 bulan:58,3 bulan:160
+Student|1 bulan:35,2 bulan:70
+Student Legal PPJ|1 bulan:35
+Indplan Legal PPJ|1 bulan:45
+@o Other Apps
+*Kilonotes
+Lifetime|Garansi 6 bulan:35
+*Wattpad
+Sharing|1 bulan:15,1 tahun (garansi 6 bln):35
+Private|1 bulan:40
+*Get Contact
+|1 bulan:15
+*HMA VPN
+Sharing|1 bulan:20
+Private|1 bulan:35
+*Express VPN
+Sharing|1 bulan:25
+Private|1 bulan:40
+*Surfshark VPN
+Sharing|1 bulan:20
+*Windscribe VPN
+Sharing|1 bulan:20
+*iLovePDF
+Sharing|1 bulan:15,1 tahun:35
+Private|1 bulan:35
+*Zoom
+100 Peserta|1 jam:7,1 hari:15,7 hari:45,14 hari:55,1 bulan:75
+300 Peserta|1 jam:15,1 hari:35,7 hari:100,1 bulan:185
+500 Peserta|1 jam:25,1 hari:65,7 hari:250,1 bulan:350
+1000 Peserta|1 jam:45,1 hari:115,7 hari:335,1 bulan:500
+@w Wording Design
+*Wording Design
+|Tanya admin:?
+*Header / Banner
+|Tanya admin:?
+*Pricelist Design
+|Tanya admin:?
+*Payment Design
+|Tanya admin:?
+`;
+var CATS=[],ITEMS=[],cart={},cat="s",q="",$=function(i){return document.getElementById(i)};
+(function(){var c,a;DATA.split("\n").forEach(function(l){l=l.trim();if(!l)return;
+ if(l[0]=="@"){var k=l.indexOf(" ");c={k:l.slice(1,k),t:l.slice(k+1),apps:[]};CATS.push(c)}
+ else if(l[0]=="*"){a={n:l.slice(1),g:[],m:null};c.apps.push(a)}
+ else{var p=l.split("|"),g={n:p[0],r:[]};
+  p[1].split(",").forEach(function(x){var i=x.lastIndexOf(":"),v=x.slice(i+1),pr=v=="?"?null:v*1000;
+   g.r.push({l:x.slice(0,i),i:ITEMS.length});
+   if(pr!=null&&(a.m==null||pr<a.m))a.m=pr;
+   ITEMS.push({n:a.n+(p[0]?" "+p[0]:"")+" - "+x.slice(0,i),p:pr})});
+  a.g.push(g)}})})();
+function rp(n){return "Rp"+n.toLocaleString("id-ID")}
+function pr(i){var p=ITEMS[i].p;return p==null?"Tanya admin":rp(p)}
+function ctl(i){var n=cart[i]||0;return n?'<button class="st" data-dec="'+i+'" type="button" aria-label="Kurangi">−</button><b>'+n+'</b><button class="st" data-inc="'+i+'" type="button" aria-label="Tambah">+</button>':'<button class="add" data-inc="'+i+'" type="button" aria-label="Tambah ke keranjang">+</button>'}
+function paint(i){var e=document.querySelector('[data-c="'+i+'"]');if(e)e.innerHTML=ctl(i)}
+function renderTabs(){$("tabs").innerHTML=CATS.map(function(c){return '<button class="tab" role="tab" aria-selected="'+(c.k===cat)+'" data-cat="'+c.k+'" type="button">'+c.t+'</button>'}).join("")}
+function renderList(){
+ var t=q.toLowerCase(),h="";
+ CATS.forEach(function(c){if(!t&&c.k!==cat)return;
+  c.apps.forEach(function(a){if(t&&a.n.toLowerCase().indexOf(t)<0)return;
+   h+='<details><summary><span class="lt">'+a.n[0]+'</span><div><b>'+a.n+'</b><small>'+(a.m?"mulai "+rp(a.m):"Tanya admin")+(t?" · "+c.t:"")+'</small></div></summary>';
+   a.g.forEach(function(g){if(g.n)h+='<h4>'+g.n+'</h4>';
+    g.r.forEach(function(r){h+='<div class="item"><span>'+r.l+'</span><span class="price">'+pr(r.i)+'</span><span class="ctl" data-c="'+r.i+'">'+ctl(r.i)+'</span></div>'})});
+   h+='</details>'})});
+ $("list").innerHTML=h||'<p class="muted">Aplikasi tidak ditemukan. Coba kata kunci lain.</p>';
+}
+var tm;function toast(s){var e=$("toast");e.textContent=s;e.className="on";clearTimeout(tm);tm=setTimeout(function(){e.className=""},1100)}
+function setQ(i,d){var n=Math.max(0,(cart[i]||0)+d);if(n)cart[i]=n;else delete cart[i];paint(i);renderCart();if(d>0)toast("Masuk keranjang ✓")}
+function renderCart(){
+ var ids=Object.keys(cart),sum=0,ask=false,h="",n=0;
+ ids.forEach(function(id){var it=ITEMS[id],k=cart[id];n+=k;
+  if(it.p==null)ask=true;else sum+=it.p*k;
+  h+='<div class="row"><span>'+it.n+'<br><small class="muted">'+pr(id)+'</small></span><span class="ctl">'+ctl(id)+'</span></div>'});
+ $("lines").innerHTML=h||'<p class="muted">Keranjang masih kosong. Pilih produk di Pricelist dulu ya.</p>';
+ var tt=rp(sum)+(ask?" + harga yang ditanyakan":"");
+ $("total").textContent=tt;$("bn").textContent="🛒 "+n+" item";$("bt").textContent=rp(sum)+" · Lihat keranjang";$("bar").hidden=!n;
+ var t="Halo Velly Mart, aku mau order:\n";
+ ids.forEach(function(id){t+="- "+ITEMS[id].n+" x"+cart[id]+" ("+pr(id)+")\n"});
+ t+="\nTotal: "+tt+"\nNama: "+($("nm").value||"-");
+ $("co").href=n?"https://wa.me/6285182657853?text="+encodeURIComponent(t):"#pricelist";
+ if(!n&&!$("sheet").hidden)$("co").removeAttribute("target");else $("co").target="_blank";
+}
+function sheet(o){$("sheet").hidden=!o;document.body.style.overflow=o?"hidden":""}
+document.addEventListener("click",function(e){
+ var t=e.target.closest("[data-inc],[data-dec],[data-cat],[data-open],[data-close]");if(!t)return;
+ if(t.hasAttribute("data-inc"))setQ(t.getAttribute("data-inc"),1);
+ else if(t.hasAttribute("data-dec"))setQ(t.getAttribute("data-dec"),-1);
+ else if(t.hasAttribute("data-cat")){cat=t.getAttribute("data-cat");renderTabs();renderList()}
+ else if(t.hasAttribute("data-open"))sheet(true);
+ else sheet(false);
+});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")sheet(false)});
+$("srch").oninput=function(){q=this.value.trim();renderList()};
+$("clr").onclick=function(){var ids=Object.keys(cart);cart={};ids.forEach(paint);renderCart()};
+$("nm").oninput=renderCart;
+$("co").onclick=function(e){if(!Object.keys(cart).length){e.preventDefault();sheet(false)}};
+renderTabs();renderList();renderCart();
+</script>
 </body>
 </html>
