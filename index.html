@@ -89,8 +89,25 @@ footer{text-align:center;margin-top:36px;color:var(--soft)}footer a{margin:0 6px
 <header class="nav"><b>🍋</b><nav><a href="#pricelist">Pricelist</a><a href="#payment">Payment</a><a href="#testimoni">Testimoni</a><a href="#snk">SNK</a></nav></header>
 <main>
 <img class="banner" src="images/banner.webp" alt="Banner Velly Mart">
+ .banner {
+  width: 100%;
+  max-width: 1000px;
+  display: block;
+  margin: 0 auto 14px auto;
+  border-radius: 20px;
+  border: 3px solid #fff;
+  box-shadow: 0 4px 0 var(--pink2);
+  object-fit: cover;
+}
 <div class="prof">
 <img class="ava" src="images/profil.webp" alt="Foto profil Velly">
+ .ava {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
 <h1>Velly Mart</h1>
 <p class="tag">toko yang baik dan lucu!</p>
 <div class="badges"><span>✨ Trusted</span><span>⚡ Respon cepat</span><span>🎀 Open tiap hari</span></div>
@@ -385,16 +402,7 @@ Private|1 bulan:35
 300 Peserta|1 jam:15,1 hari:35,7 hari:100,1 bulan:185
 500 Peserta|1 jam:25,1 hari:65,7 hari:250,1 bulan:350
 1000 Peserta|1 jam:45,1 hari:115,7 hari:335,1 bulan:500
-@w Wording Design
-*Wording Design
-|Tanya admin:?
-*Header / Banner
-|Tanya admin:?
-*Pricelist Design
-|Tanya admin:?
-*Payment Design
-|Tanya admin:?
-`;
+
 var CATS=[],ITEMS=[],cart={},cat="s",q="",$=function(i){return document.getElementById(i)};
 (function(){var c,a;DATA.split("\n").forEach(function(l){l=l.trim();if(!l)return;
  if(l[0]=="@"){var k=l.indexOf(" ");c={k:l.slice(1,k),t:l.slice(k+1),apps:[]};CATS.push(c)}
